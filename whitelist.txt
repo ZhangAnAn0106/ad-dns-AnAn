@@ -575,3 +575,25 @@
 ! 以后任何上游再加它都会被放行挡住，不会再误拦。
 ! ==========================================================================
 @@||example.com^
+
+! ==========================================================================
+! [抖音放行 2026-12-03] 抖音刷起来一直模糊、加载慢：查出来是规则拦的，
+! 105 个抖音相关域里 73 个被拦。图片 CDN（douyinpic / pstatp）、静态
+! 资源（douyinstatic）、视频 CDN（douyinvod / toutiaovod）、-lf 集群
+! API（amemv / toutiaoapi）与字节视频类接口（snssdk / bytedanceapi）。
+! 模块拦 DNS 是直接丢包不回包，每个被拦的域名都要等 DNS 超时，视频区
+! 就一直转不出来。这些是内容 CDN，DNS 分不出广告图和正片图，只能整域
+! 放行；Kuner 三条裸通配符（*snssdk* / *toutiao* / *bytedance*）不动，
+! 广告域继续拦。
+! ==========================================================================
+@@||douyinpic.com^
+@@||pstatp.com^
+@@||douyinstatic.com^
+@@||api*-normal-c-lf.amemv.com^
+@@||api5-normal-lf.toutiaoapi.com^
+@@||vcs.snssdk.com^
+@@||stream.snssdk.com^
+@@||vod-settings.bytedanceapi.com^
+@@||cdn-tos-cn.bytedance.net^
+@@||douyinvod.com^
+@@||toutiaovod.com^

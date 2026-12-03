@@ -121263,3 +121263,47 @@
 ||zzyanhushi.com^
 ||zzybrnbumgxif.space^
 ||zzzmxvoxooaat.site^
+
+! ==========================================================================
+! [Kuner 通配符 2026-12-03] 拦截通配符（自 Kuner-mw/DNS-Kuner FilterRules/blacklist.txt）
+! 来源: https://raw.githubusercontent.com/Kuner-mw/DNS-Kuner/main/FilterRules/blacklist.txt
+! 说明: 新增 37 条（另 25 条已在黑名单里，不重复加）。带 * 的行模块 1.0.13 起生效，
+! 之前只在 AGH 里生效；裸 *xxx* 是子串匹配，||*域名^ 是子域通配。
+! ==========================================================================
+*gdt*qq*
+*sdk*e*qq*
+*ams*myqcloud*
+*bug*qq*
+*umeng*
+*sdk*toutiao*
+*pglstatp*toutiao*
+*vcs*zijieapi*com*
+*ctobsnssdk*
+*log*snssdk*
+*apmplus*volces*
+*bytedns*
+*byte008*
+*toutiao*
+*bytedance*
+*zijieapi*
+*snssdk*
+*mssdk*
+||*novel.byteimg.com^
+||*normal.fqnovel.com^
+||*applog.fqnovel.com^
+||*lf.fqnovel.com^
+||*misc.fqnovel.com^
+*gifshow.com*
+*open*kuaishou*
+*ks-cdn*
+*kwai*
+*kuaishou*
+t7z.cupid.iqiyi*
+*telecome.cn*
+*anythinktech*
+*metricslinks.com*
+*statisticslinks*
+*beizi*
+*ecombdapi*
+*shuzilm*
+*yumao.puata*

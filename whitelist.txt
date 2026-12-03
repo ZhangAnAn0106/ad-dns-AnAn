@@ -561,3 +561,10 @@
 @@||time.android.com^
 @@||time.google.com^
 @@||ntp.aliyun.com^
+
+! ==========================================================================
+! [Kuner 通配符 2026-12-03] 放行通配符（自 Kuner-mw/DNS-Kuner FilterRules/allowlist.txt）
+! 来源: https://raw.githubusercontent.com/Kuner-mw/DNS-Kuner/main/FilterRules/allowlist.txt
+! 说明: 新增 1 条（另 8 条已在白名单里）。@@/.*weixin.*/ 是正则放行，AGH 生效，模块跳过。
+! ==========================================================================
+@@/.*weixin.*/

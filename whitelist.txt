@@ -131,6 +131,9 @@
 @@||ns.oplus.com^
 @@||api-push.meizu.com^
 @@||hicloud.com^
+! --- jsDelivr CDN（nora-adblock 云端更新用，2026-12-03）---
+! 黑名单里有 ||cdn.jsdelivr.net^，会把 jsDelivr 一起拦掉；nora-adblock 改走 jsDelivr 拉自建规则，须放行，否则更新失败。jsDelivr 是通用静态 CDN，不是广告。
+@@||cdn.jsdelivr.net^
 
 ! ==========================================================================
 ! [饿了么 / 淘宝闪购] 防止 ||elemecdn.com^ 这类父域规则把页面本体一起拦掉

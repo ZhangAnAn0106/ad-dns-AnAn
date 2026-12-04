@@ -121270,6 +121270,7 @@
 ! 说明: 新增 37 条（另 25 条已在黑名单里，不重复加）。带 * 的行模块 1.0.13 起生效，
 ! 之前只在 AGH 里生效；裸 *xxx* 是子串匹配，||*域名^ 是子域通配。
 ! ==========================================================================
+! 2026-12-04 删 *toutiao*：这条拦了整个今日头条 App（api.toutiao.com、toutiaoimg.com 等全含 toutiao），已在合并脚本里排除，不会再加回。
 *gdt*qq*
 *sdk*e*qq*
 *ams*myqcloud*
@@ -121283,7 +121284,6 @@
 *apmplus*volces*
 *bytedns*
 *byte008*
-*toutiao*
 *bytedance*
 *zijieapi*
 *snssdk*

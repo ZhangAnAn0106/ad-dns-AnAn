@@ -394,6 +394,32 @@
 ||obus-dctech-cn.heytapmobi.com^
 ||obus-conf-cn.heytapmobi.com^
 ||mdp-usertrace-cn.heytapdownload.com^
+! --- OPPO 广告补（2026-12-05 主题商店开屏）：AdX/uapi/sapi 各区变体 + dc 配置埋点，均不在白名单 ---
+||sapi.ads.oppomobile.com^
+||wifi.ads.oppomobile.com^
+||adx-id.ads.oppomobile.com^
+||adx-in.ads.oppomobile.com^
+||bdapi-id.ads.oppomobile.com^
+||bdapi-in.ads.oppomobile.com^
+||data-in.ads.oppomobile.com^
+||data-f.ads.oppomobile.com^
+||data-sg.ads.oppomobile.com^
+||adsfs-id.oppomobile.com^
+||ads.heytapmobile.com^
+||adx-f.ads.heytapmobile.com^
+||adx-id.ads.heytapmobile.com^
+||adx-in.ads.heytapmobile.com^
+||adx-sg.ads.heytapmobile.com^
+||adx-f.ads.heytapmobi.com^
+||adx-id.ads.heytapmobi.com^
+||adx-in.ads.heytapmobi.com^
+||adx-sg.ads.heytapmobi.com^
+||dragate.dc.oppomobile.com^
+||stat-in.dc.oppomobile.com^
+||confe.dc.oppomobile.com^
+||conff.dc.oppomobile.com^
+||conf-in.dc.heytapmobi.com^
+||dragate-in-dc.heytapmobile.com^
 
 ! --- vivo 系统 ---
 ||ssp.vivo.com.cn^

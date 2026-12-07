@@ -26,13 +26,13 @@
 ! 已去重: api.tpns.tencent.com → 被 @@||tpns.tencent.com^ 覆盖
 !         open.e.189.cn          → 被 @@||e.189.cn^ 覆盖
 ! ==========================================================================
-@@||tpns.tencent.com^
 @@||cmpassport.com^
-@@||e.189.cn^
-@@||dun.163.com^
 @@||cstaticdun.126.net^
+@@||dun.163.com^
+@@||e.189.cn^
 @@||log.wechatpay.cn^
 @@||shuzilm.cn^
+@@||tpns.tencent.com^
 
 ! ==========================================================================
 ! [微信 WeChat] 防止 anti-AD 等通用规则集误杀微信正常功能
@@ -42,70 +42,64 @@
 ! 说明: @@||weixin.qq.com^ 会把 ad.weixin.qq.com（个性化广告关闭入口）一起放行，
 !       而那个入口本来就属于「别拦」清单，方向一致。
 ! ==========================================================================
-@@||weixin.qq.com^
 @@||dns.weixin.qq.com.cn^
 @@||qpic.cn^
-@@||wxs.qq.com^
-@@||wxsnsdy.tc.qq.com^
-@@||wxapp.tc.qq.com^
 @@||servicewechat.com^
 @@||teg.tencent-cloud.net^
+@@||weixin.qq.com^
+@@||wxapp.tc.qq.com^
+@@||wxs.qq.com^
+@@||wxsnsdy.tc.qq.com^
 
 ! ==========================================================================
 ! [今日水印相机] 防止 anti-AD 误杀业务域名、定位与推送
 ! 注意不要写 @@||xhey.top^ —— 会把 ad.xhey.top 广告接口一起放行
 ! ==========================================================================
-@@||net-cloud.xhey.top^
-@@||net-cloud-tx.xhey.top^
-@@||longmen.xhey.top^
+@@||fanzhaapi.xhey.top^
+@@||gepush.com^
+@@||getui.com^
+@@||getui.net^
 @@||h5.xhey.top^
+@@||igexin.com^
+@@||longmen.xhey.top^
+@@||member-ship.xhey.top^
+@@||net-cloud-tx.xhey.top^
+@@||net-cloud.xhey.top^
+@@||openspeech.bytedance.com^
 @@||static.xhey.top^
+@@||today.xhey.top^
 @@||www.xhey.top^
 @@||xcamerares.xhey.top^
-@@||member-ship.xhey.top^
-@@||today.xhey.top^
-@@||fanzhaapi.xhey.top^
-@@||api.map.baidu.com^
-@@||loc.map.baidu.com^
-@@||ofloc.map.baidu.com^
-@@||client.map.baidu.com^
-@@||daup.map.baidu.com^
-@@||itsdata.map.baidu.com^
-@@||openspeech.bytedance.com^
-@@||getui.com^
-@@||gepush.com^
-@@||igexin.com^
-@@||getui.net^
 
 ! ==========================================================================
 ! [红果免费短剧] 防止 anti-AD 误杀红果的内容域名与资源热更新
 ! 已去重: data.hicloud.com → 被 @@||hicloud.com^ 覆盖（见下面「通用放行」）
 ! ==========================================================================
+@@||api.snssdk.com^
+@@||bsync.snssdk.com^
+@@||bytednsdoc.com^
+@@||bytegecko.com^
+@@||byteimg.com^
+@@||dt.dbankcloud.ru^
 @@||fqnovel.com^
 @@||fqnovelpic.com^
 @@||fqnovelstatic.com^
-@@||bytegecko.com^
-@@||byteimg.com^
-@@||bytednsdoc.com^
-@@||api.snssdk.com^
-@@||i.snssdk.com^
-@@||ib.snssdk.com^
-@@||is.snssdk.com^
-@@||reading.snssdk.com^
-@@||bsync.snssdk.com^
 @@||gecko.snssdk.com^
 @@||gecko.zijieapi.com^
+@@||grs.dbankcloud.com^
+@@||i.snssdk.com^
+@@||ib.snssdk.com^
 @@||ic.snssdk.com^
+@@||is.snssdk.com^
 @@||mcs.snssdk.com^
 @@||open.snssdk.com^
-@@||verify.zijieapi.com^
-@@||relation.zijieapi.com^
 @@||polaris.zijieapi.com^
+@@||reading.snssdk.com^
+@@||relation.zijieapi.com^
 @@||tnc3-aliec2.bytedance.com^
-@@||tnc3-bjlgy.bytedance.com^
 @@||tnc3-alisc1.bytedance.com^
-@@||dt.dbankcloud.ru^
-@@||grs.dbankcloud.com^
+@@||tnc3-bjlgy.bytedance.com^
+@@||verify.zijieapi.com^
 
 ! ==========================================================================
 ! 通用放行：只放行确实用得到的域名，不要图省事写 @@||qq.com^ 这种父域
@@ -120,17 +114,17 @@
 ! 已去重: open./long.open./mp.weixin.qq.com → 被 @@||weixin.qq.com^ 覆盖
 @@||res.wx.qq.com^
 ! --- QQ 登录与分享 ---
-@@||openmobile.qq.com^
+@@||appsupport.qq.com^
 @@||cgi.connect.qq.com^
 @@||imgcache.qq.com^
-@@||appsupport.qq.com^
+@@||openmobile.qq.com^
 ! --- 厂商推送通道 ---
-@@||xmpush.xiaomi.com^
-@@||msg.xiaomi.net^
-@@||ns.vivo.com^
-@@||ns.oplus.com^
 @@||api-push.meizu.com^
 @@||hicloud.com^
+@@||msg.xiaomi.net^
+@@||ns.oplus.com^
+@@||ns.vivo.com^
+@@||xmpush.xiaomi.com^
 ! --- jsDelivr CDN（nora-adblock 云端更新用，2026-12-03）---
 ! 黑名单里有 ||cdn.jsdelivr.net^，会把 jsDelivr 一起拦掉；nora-adblock 改走 jsDelivr 拉自建规则，须放行，否则更新失败。jsDelivr 是通用静态 CDN，不是广告。
 @@||cdn.jsdelivr.net^
@@ -156,8 +150,8 @@
 ! ==========================================================================
 @@||elemecdn.com^$important
 @@||h5.ele.me^$important
-@@||tb.ele.me^$important
 @@||restapi.ele.me^$important
+@@||tb.ele.me^$important
 @@||waimai-guide.ele.me^$important
 ! 阿里无痕验证（饿了么 H5 的风控组件 elecheck-h5-res 依赖）—— 拦了会领不到券
 @@||ynuf.aliapp.org^
@@ -195,13 +189,12 @@
 @@||a.video.qq.com^
 @@||aaid.umeng.com^
 @@||access.d.xxpkg.com^
-@@||acs.m.taobao.com
+@@||acs.m.taobao.com^
 @@||activity.e.kuaishou.com^
 @@||activity.hsk.oray.com^
 @@||activity.kugou.com^
 @@||ad.e.kuaishou.com^
 @@||adapter.juhaolian.cn^
-@@||admg.oss-cn-shanghai.aliyuncs.com^
 @@||ads.privacy.qq.com^
 @@||adserviceretry.kugou.com^
 @@||adverts.1foo.com^
@@ -220,13 +213,10 @@
 @@||api.agefans.app^
 @@||api.bilibili.com^
 @@||api.biligame.net^
-@@||api.coolapk.com^
 @@||api.geetest.com^
 @@||api.huangye.miui.com^
 @@||api.kmovie.gifshow.com^
-@@||api.tuisong.baidu.com^
 @@||api2.e.kuaishou.com^
-@@||api4.tuisong.baidu.com^
 @@||api5-normal-hl.toutiaoapi.com^
 @@||api5-normal-lq.toutiaoapi.com^
 @@||apm-and.zhipin.com^
@@ -239,7 +229,7 @@
 @@||baishan.uosdk.biligame.net^
 @@||baoi.sanshuailiujiang.xyz^
 @@||bbs-img.hupu.com^
-@@||bbs.hupu.com
+@@||bbs.hupu.com^
 @@||blog.csdn.net^
 @@||bs1.360sres.com^
 @@||cc-api-data.adobe.io^
@@ -262,7 +252,6 @@
 @@||data.mistat.xiaomi.com^
 @@||devlog.ys7.com^
 @@||dida151.zhushou.xyhuabo.com^
-@@||dl.coolapk.com^
 @@||dl.delivery.mp.microsoft.com^
 @@||dl5.mt2.cn^
 @@||docker-cache2.fnnas.com^
@@ -326,10 +315,8 @@
 @@||kphm5nf3.m.chenzhongtech.com^
 @@||ks.push.yximgs.com^
 @@||kspay-activity.kuaishoupay.com^
-@@||launchwxacode.wxqcloud.qq.com.cn^
 @@||ldyssw418a.xyz^
 @@||lf-cdn-tos.bytescm.com^
-@@||lf-dy-sourcecdn-tos.bytegecko.com^
 @@||lf1-cdn-tos.bytegoofy.com^
 @@||lf3-short.ibytedapm.com^
 @@||live.hupu.com^
@@ -342,7 +329,6 @@
 @@||long.eqnsui.cn^
 @@||long.voqpox.cn^
 @@||m.lsds.cn^
-@@||m.qpic.cn^
 @@||m.zhipin.com^
 @@||m3m.1vkx.cn^
 @@||m8l8.fnxfpb.com^
@@ -362,9 +348,7 @@
 @@||mm.dm.hyd857w.xyz^
 @@||mm.novels.tsqewcmprjwv.com^
 @@||mm.novels.u7mh90.com^
-@@||mm.org.m3.mmcnames.com^
 @@||mm.org.mmcnames.com^
-@@||mmbiz.qpic.cn^
 @@||mmimage.1vkx.cn^
 @@||mmjs.1vkx.cn^
 @@||mmys.mmcnames.com^
@@ -388,7 +372,6 @@
 @@||p1.ssl.qhimg.com^
 @@||p3.ssl.qhimg.com^
 @@||p66-pro.gskwai.com^
-@@||p9-open-sign.byteimg.com^
 @@||pages.tmall.com^
 @@||pan.quark.cn^
 @@||passport.360.cn^
@@ -418,19 +401,14 @@
 @@||s.ssl.qhres2.com^
 @@||s1.mi.com^
 @@||s1.ssl.qhimg.com^
-@@||s2.pstatp.com^
-@@||s3.pstatp.com^
 @@||s4.ssl.qhres2.com^
-@@||sa.tuisong.baidu.com^
 @@||samanlehua.com^
-@@||sdk.open.talk.gepush.com^
 @@||sdk.s.360.cn^
 @@||se2.360simg.com^
 @@||sentry.kuaishou.com^
 @@||sf0.market.xiaomi.com^
 @@||sf3-cdn-tos.toutiaostatic.com^
 @@||sharechain.qq.com^
-@@||shminorshort.weixin.qq.com^
 @@||slapp-tk.oray.com^
 @@||smartop-sdkapi.jiguang.cn^
 @@||srtb.msn.com^
@@ -439,8 +417,6 @@
 @@||static.geetest.com^
 @@||static.hdslb.com^
 @@||static.hupu.com^
-@@||support.weixin.qq.com^
-@@||szmmsns.qpic.cn^
 @@||task.galaxy.p2cdn.com^
 @@||thirdwx.qlogo.cn^
 @@||tnc3-alisc1.zijieapi.com^
@@ -461,11 +437,10 @@
 @@||umwatson.events.data.microsoft.com^
 @@||unified-ter.hismarttv.com^
 @@||uosdk.biligame.com^
-@@||upload-as0.qbox.me
+@@||upload-as0.qbox.me^
 @@||v.hupu.com^
 @@||v1-vod.kwaicdn.com^
 @@||v2-cty02.kwaicdn.com^
-@@||v26-ipv6.toutiaovod.com^
 @@||vectorsdk.map.qq.com^
 @@||vfiles.gtimg.cn^
 @@||video.hupu.com^
@@ -527,26 +502,17 @@
 @@||device.95516.com^
 @@||f17.market.xiaomi.com^
 @@||gov.cn^
-@@||guid.tpns.tencent.com^
-@@||imgsrc.baidu.com^
 @@||jd.com^
-@@||lf-normal-gr-sourcecdn.bytegecko.com^
-@@||m.baidu.com^
 @@||m.jdjygold.com^
 @@||open.95516.com^
 @@||p*reading*sign.fqnovelpic.com^
-@@||pan.baidu.com^
 @@||ppui-static-wap.cdn.bcebos.com^
 @@||qishui.com^
 @@||sdk*faceid.qq.com^
 @@||smartplg.com^
 @@||storage*360buyimg.com^
-@@||tb.himg.baidu.com^
-@@||tieba.baidu.com^
 @@||ts.market.mi-img.com^
-@@||tts.baidu.com^
 @@||v*-fq-tts.fqnovelvod.com^
-@@||wappass.baidu.com^
 @@||wq.360buyimg.com^
 @@||www.shidianguji.com^
 @@||wxqcloud.qq.com.cn^
@@ -557,10 +523,10 @@
 ! [NTP 时间同步] 2026-11-28 —— pool.ntp.org 被黑名单拦了，小米8 对不上时，
 ! NTP 域名放行后时钟才能同步；不影响广告拦截
 ! ==========================================================================
+@@||ntp.aliyun.com^
 @@||pool.ntp.org^
 @@||time.android.com^
 @@||time.google.com^
-@@||ntp.aliyun.com^
 
 ! ==========================================================================
 ! [Kuner 通配符 2026-12-03] 放行通配符（自 Kuner-mw/DNS-Kuner FilterRules/allowlist.txt）
@@ -586,85 +552,34 @@
 ! 放行；Kuner 三条裸通配符（*snssdk* / *toutiao* / *bytedance*）不动，
 ! 广告域继续拦。
 ! ==========================================================================
-@@||douyinpic.com^
-@@||pstatp.com^
-@@||douyinstatic.com^
 @@||api*-normal-c-lf.amemv.com^
 @@||api5-normal-lf.toutiaoapi.com^
-@@||vcs.snssdk.com^
-@@||stream.snssdk.com^
-@@||vod-settings.bytedanceapi.com^
 @@||cdn-tos-cn.bytedance.net^
+@@||douyinpic.com^
+@@||douyinstatic.com^
 @@||douyinvod.com^
+@@||pstatp.com^
+@@||stream.snssdk.com^
 @@||toutiaovod.com^
+@@||vcs.snssdk.com^
+@@||vod-settings.bytedanceapi.com^
 
 ! ==========================================================================
 ! [白名单追加 2026-12-04] 三源筛后服务必需域：新增 124 条
 ! 来源: My Allow + Potterli20 allow.txt + edge-domains（6502 条被拦域里筛出 124 条服务必需，6298 条广告/统计/色情/仿冒不要，80 条待定未加）
 ! 提案与理由见 ~/workspace/whitelist-additions-2026-12-04.txt
 ! ==========================================================================
-@@||alt8-mtalk.google.com^
-@@||clientservices.googleapis.com^
-@@||digitalassetlinks.googleapis.com^
-@@||firebaseinstallations.googleapis.com^
-@@||fonts.googleapis.com^
-@@||fonts.gstatic.com^
-@@||mtalk.google.com^
-@@||play.googleapis.com^
-@@||steamcloud-us-east1.storage.googleapis.com^
-@@||steamcloud-us-west1.storage.googleapis.com^
-@@||steamcloud-us.storage.googleapis.com^
-@@||storage.googleapis.com^
-@@||translate.googleapis.com^
-@@||update.googleapis.com^
-@@||ae01.alicdn.com^
-@@||cbu01.alicdn.com^
-@@||ilce.alicdn.com^
-@@||pss.alicdn.com^
-@@||sc04.alicdn.com^
-@@||tbexpand.alicdn.com^
+@@||acstatic-dun.126.net^
 @@||ae.bdstatic.com^
-@@||dss0.bdstatic.com^
-@@||sofire.bdstatic.com^
-@@||cdn.bytedance.com^
-@@||f-cpay.snssdk.com^
-@@||lf3-cdn-tos.bytegoofy.com^
-@@||lf3-short.bytegoofy.com^
-@@||sf6-cdn-tos.toutiaostatic.com^
-@@||tp-pay.snssdk.com^
-@@||verify.snssdk.com^
+@@||ae01.alicdn.com^
+@@||alt8-mtalk.google.com^
+@@||ant.pingan.com.cn^
 @@||api.comm.miui.com^
 @@||api.developer.xiaomi.com^
-@@||api.g.micloud.xiaomi.net^
-@@||api.open.oppomobile.com^
-@@||c.mipcdn.com^
-@@||f1.market.mi-img.com^
-@@||f6.market.xiaomi.com^
-@@||gslb-cn.cdo.heytapmobi.com^
-@@||hd.browser.miui.com^
-@@||htms.heytapmobi.com^
-@@||o2o.api.xiaomi.com^
-@@||ssl-cdn.static.browser.mi-img.com^
-@@||t2.a.market.xiaomi.com^
-@@||vd0.market.xiaomi.com^
-@@||cc.map.qq.com^
-@@||gameresource.itop.qq.com^
-@@||newloc.map.n.shifen.com^
-@@||passport.n.shifen.com^
-@@||punch.p2p.qq.com^
-@@||rdelivery.qq.com^
-@@||wappass.n.shifen.com^
-@@||wup.imtt.qq.com^
-@@||youxi.gamecenter.qq.com^
-@@||yyb.eve.mdt.qq.com^
-@@||acstatic-dun.126.net^
-@@||ant.pingan.com.cn^
-@@||d.kugou.com^
-@@||hcz-member.pingan.com.cn^
-@@||hcz-static.pingan.com.cn^
-@@||guangguang.cloudvideocdn.taobao.com^
-@@||static.360buyimg.com^
 @@||api.e.kuaishou.com^
+@@||api.g.micloud.xiaomi.net^
+@@||api.iconify.design^
+@@||api.open.oppomobile.com^
 @@||api3.ksapisrv.com^
 @@||apihb6.gifshow.com^
 @@||apihb6.ksapisrv.com^
@@ -674,18 +589,54 @@
 @@||apissl.gifshow.com^
 @@||apissl.ksapisrv.com^
 @@||bjm7-incu.gifshow.com^
+@@||c.mipcdn.com^
 @@||captcha.zt.kuaishou.com^
+@@||cbu01.alicdn.com^
+@@||cc.map.qq.com^
+@@||cdn-icons-png.flaticon.com^
+@@||cdn.bootcss.com^
+@@||cdn.bytedance.com^
+@@||cdn.plyr.io^
+@@||cdn.staticfile.org^
+@@||cdn.tailwindcss.com^
+@@||cdn.unpkg.com^
+@@||cdnjs.cloudflare.com^
+@@||challenges.cloudflare.com^
+@@||clientservices.googleapis.com^
+@@||d.kugou.com^
+@@||digitalassetlinks.googleapis.com^
+@@||dss0.bdstatic.com^
 @@||ec1-core.ecombdapi.com^
 @@||ec2-core.ecombdapi.com^
 @@||ec3-core.ecombdapi.com^
 @@||ec4-core.ecombdapi.com^
 @@||ec5-core.ecombdapi.com^
+@@||f-cpay.snssdk.com^
+@@||f1.market.mi-img.com^
+@@||f6.market.xiaomi.com^
+@@||firebaseinstallations.googleapis.com^
+@@||fonts.googleapis.com^
+@@||fonts.gstatic.com^
+@@||gameresource.itop.qq.com^
+@@||gslb-cn.cdo.heytapmobi.com^
+@@||guangguang.cloudvideocdn.taobao.com^
+@@||hcz-member.pingan.com.cn^
+@@||hcz-static.pingan.com.cn^
+@@||hd.browser.miui.com^
+@@||htms.heytapmobi.com^
+@@||ilce.alicdn.com^
+@@||img1.360buyimg.com.gslb.qianxun.com^
 @@||kste.ksapisrv.com^
+@@||lf3-cdn-tos.bytegoofy.com^
+@@||lf3-short.bytegoofy.com^
 @@||livejs.ksapisrv.com^
 @@||livejs1.gifshow.com^
 @@||livejs1.ksapisrv.com^
 @@||miniapi.gifshow.com^
+@@||mtalk.google.com^
 @@||multi-az-incu.gifshow.com^
+@@||newloc.map.n.shifen.com^
+@@||o2o.api.xiaomi.com^
 @@||p1.eckwai.com^
 @@||p1.ecombdimg.com^
 @@||p2.eckwai.com^
@@ -697,36 +648,48 @@
 @@||p7.ecombdimg.com^
 @@||p8.ecombdimg.com^
 @@||p9.ecombdimg.com^
+@@||passport.n.shifen.com^
+@@||play.googleapis.com^
+@@||pss.alicdn.com^
+@@||punch.p2p.qq.com^
+@@||rdelivery.qq.com^
+@@||sc04.alicdn.com^
+@@||sf6-cdn-tos.toutiaostatic.com^
 @@||sfaf.ksapisrv.com^
 @@||sixinpicnew.ksapisrv.com^
 @@||slb-p2p.vcloud.ks-live.com^
 @@||slink.gifshow.com^
 @@||slink.ksapisrv.com^
+@@||sofire.bdstatic.com^
+@@||ssl-cdn.static.browser.mi-img.com^
+@@||static.360buyimg.com^
+@@||storage.googleapis.com^
+@@||t2.a.market.xiaomi.com^
+@@||tbexpand.alicdn.com^
+@@||tp-pay.snssdk.com^
+@@||translate.googleapis.com^
 @@||tx-incu.gifshow.com^
 @@||tx-p2p.pull.yximgs.com^
+@@||update.googleapis.com^
 @@||upload.gifshow.com^
 @@||v1.kwaicdn.com^
 @@||v11.kwaicdn.com^
 @@||v2-cty03.kwaicdn.com^
 @@||v2-cty04.kwaicdn.com^
 @@||v2-cty05.kwaicdn.com^
+@@||v2.oskwai.com^
 @@||v3-ot01.kwaicdn.com^
 @@||v5-skvod.kwaicdn.com^
 @@||v6-gdvod.kwaicdn.com^
 @@||v6.kwaicdn.com^
+@@||vd0.market.xiaomi.com^
+@@||verify.snssdk.com^
 @@||w1-pro.kskwai.com^
+@@||wappass.n.shifen.com^
+@@||wup.imtt.qq.com^
 @@||www.v6.gifshow.com^
-@@||api.iconify.design^
-@@||cdn-icons-png.flaticon.com^
-@@||cdn.bootcss.com^
-@@||cdn.plyr.io^
-@@||cdn.staticfile.org^
-@@||cdn.tailwindcss.com^
-@@||cdn.unpkg.com^
-@@||cdnjs.cloudflare.com^
-@@||challenges.cloudflare.com^
-@@||img1.360buyimg.com.gslb.qianxun.com^
-@@||v2.oskwai.com^
+@@||youxi.gamecenter.qq.com^
+@@||yyb.eve.mdt.qq.com^
 
 ! ==========================================================================
 ! [今日头条放行 2026-12-04] Kuner 通配符 *toutiao* 拦了整个头条 App，已从黑名单删掉；
@@ -745,7 +708,7 @@
 ! （主图片 CDN 如 qpic.cn、alicdn.com、360buyimg.com、pstatp.com 等本身没被拦，慢的主因
 ! 是模块丢弃被拦域名的 DNS 请求、每个要等超时；这 4 个是查到的确实被拦的图片域）
 ! ==========================================================================
-@@||appimage.sinaimg.cn^
 @@||ali-ky.static.yximgs.com^
+@@||appimage.sinaimg.cn^
 @@||bj.bcebos.com^
 @@||sf1-cdn-tos.toutiaostatic.com^

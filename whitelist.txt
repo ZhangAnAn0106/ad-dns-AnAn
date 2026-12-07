@@ -712,3 +712,11 @@
 @@||appimage.sinaimg.cn^
 @@||bj.bcebos.com^
 @@||sf1-cdn-tos.toutiaostatic.com^
+
+! ==========================================================================
+! [拼多多放行 2026-12-07] 拼多多主域名与图片 CDN 被 blacklist 拦着（||pinduoduo.com^、
+! ||pddpic.com^、||yangkeduo.com^），整域放行；@@||父域^ 已覆盖其子域
+! ==========================================================================
+@@||img.pinduoduo.com^
+@@||pddpic.com^
+@@||yangkeduo.com^

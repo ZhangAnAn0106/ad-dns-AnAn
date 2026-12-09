@@ -720,3 +720,34 @@
 @@||img.pinduoduo.com^
 @@||pddpic.com^
 @@||yangkeduo.com^
+
+! ==========================================================================
+! [1.4.1-beta7] 抖音 / 京东 功能主机（从模块本地「我的放行」上移到云端下发）
+! 抖音：接口与网关 aweme/i/is/ib/stream.snssdk.com，风控 verify/vcs/vc-gate.snssdk.com，
+!       图片 douyinpic.com，视频 v5-gz-a.douyinvod.com，静态 sf3/sf6-cdn-tos.douyinstatic.com，
+!       CDN tos/s2/s3a/pb3.pstatp.com，日志 log.amemv.com / mon11-misc.amemv.com，小说 p3-novel.byteimg.com。
+! 京东：mapi.m.jd.com 接口网关，static/st.360buyimg.com 与 dd-static/dgstatic.jd.com 商城静态资源，
+!       拦了下拉刷新与「我的订单」白屏。
+! 只放主机不放整域，穿山甲 / 巨量广告域（ad.toutiao.com、ads*.zijieapi.com 等）继续拦。
+! ==========================================================================
+@@||mapi.m.jd.com^
+@@||st.360buyimg.com^
+@@||dd-static.jd.com^
+@@||dgstatic.jd.com^
+@@||i-hl.snssdk.com^
+@@||is-lq.snssdk.com^
+@@||ib-lq.snssdk.com^
+@@||vc-gate.snssdk.com^
+@@||gurd.snssdk.com^
+@@||security.snssdk.com^
+@@||tsearch.snssdk.com^
+@@||tos.pstatp.com^
+@@||s2.pstatp.com^
+@@||s3a.pstatp.com^
+@@||pb3.pstatp.com^
+@@||v5-gz-a.douyinvod.com^
+@@||sf3-cdn-tos.douyinstatic.com^
+@@||sf6-cdn-tos.douyinstatic.com^
+@@||log.amemv.com^
+@@||mon11-misc.amemv.com^
+@@||p3-novel.byteimg.com^

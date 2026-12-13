@@ -784,3 +784,16 @@
 @@||log.amemv.com^
 @@||mon11-misc.amemv.com^
 @@||p3-novel.byteimg.com^
+! [豆包商品跳转/字节电商 2026-12-13] 豆包商品卡点击加载卡住：电商接口域被拦。
+! 精准放行接口形态，不整域放行 doubao/ecombdapi/zijieapi；ads/log/mix/isaas 继续拦。
+@@||www.doubao.com^
+@@||ecom*-normal*.ecombdapi.com^
+@@||ec*-core-*.ecombdapi.com^
+@@||growth*-normal-*.ecombdapi.com^
+@@||stark-gate.zijieapi.com^
+@@||verify-*.zijieapi.com^
+@@||scc.bytedance.com^
+@@||pitaya.bytedance.com^
+@@||*-pitaya.bytetos.com^
+@@||frontier.snssdk.com^
+@@||p*.ecombdimg.com^

@@ -30,7 +30,7 @@
 ||sf1-amtos-cdn.bytesmanager.com^
 ||apps.oceanengine.com^
 ||applog.bytedance.net^
-||scc.bytedance.com^
+!||scc.bytedance.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||databyterangers.com.cn^
 
 ! ==========================================================================
@@ -851,7 +851,7 @@
 ||*-luckycat.byteimg.com^
 ||*-ni57dn7z.c.2mdn-cn.net^
 ||*-pitaya-tos.pstatp.com^
-||*-pitaya.bytetos.com^
+!||*-pitaya.bytetos.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||*-sign.dailygn.com^
 ||*.07879.com^
 ||*.0kkkkkt.com^
@@ -6243,11 +6243,11 @@
 ||ebu4.154.com^
 ||ebxx.k8.com^
 ||ec02bd86z.greycdn.net^
-||ec3-core-lf.ecombdapi.com^
-||ec3-core-lq.ecombdapi.com^
+!||ec3-core-lf.ecombdapi.com^ ! 2026-12-13 豆包电商放行冲突剔除
+!||ec3-core-lq.ecombdapi.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||ech2hq.top^
 ||ecir.143.cc^
-||ecom5-normal-lf.ecombdapi.com^
+!||ecom5-normal-lf.ecombdapi.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||ecs-113-45-175-45.compute.hwclouds-dns.com^
 ||ecs.daikuan.360.cn^
 ||ectandroid.yxqiche.com^
@@ -10012,7 +10012,7 @@
 ||pinyin.voicecloud.cn^
 ||pinyinsearch.voicecloud.cn^
 ||pis-tel-pcdn.youku.com^
-||pitaya.bytedance.com^
+!||pitaya.bytedance.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||pixiu-sdk.uc.cn^
 ||pj8931.com^
 ||pjkbv034cbdft6qwd.com^

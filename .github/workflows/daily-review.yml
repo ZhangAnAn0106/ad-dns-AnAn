@@ -1,0 +1,38 @@
+name: 每日规则合并与自动审查
+
+on:
+  schedule:
+    - cron: "25 14 * * *"   # 每天 22:25 (Asia/Shanghai)
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/daily-review.yml"
+      - "scripts/daily_merge_review.py"
+      - "scripts/safety-whitelist.txt"
+      - "review-rejected.txt"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-review
+  cancel-in-progress: false
+
+jobs:
+  merge-review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: 拉上游合并 + 自动审查
+        run: python3 scripts/daily_merge_review.py
+      - name: 提交审查后名单
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blacklist.txt whitelist.txt REVIEW-REPORT.md
+          if git diff --cached --quiet; then
+            echo "无变化，不提交"
+          else
+            git commit -m "chore: 每日上游合并与自动审查 $(TZ=Asia/Shanghai date +%F)"
+            git push
+          fi

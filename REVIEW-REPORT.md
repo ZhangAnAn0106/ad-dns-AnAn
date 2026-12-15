@@ -1,9 +1,9 @@
 # 每日自动审查报告 2026-12-15
 
-- 黑名单 150020 -> 154466 行，白名单 812 -> 812 行
-- 新增拦截 4482，新增放行 0，审查剔除新增误杀形态 900
-- 存量自动删除 46 条（驳回清单/黑白冲突/关键裸整域）
-- 待人工看可疑 100 条（只报告，未自动删）
+- 黑名单 154466 -> 154477 行，白名单 812 -> 812 行
+- 新增拦截 6，新增放行 0，审查剔除新增误杀形态 971
+- 存量自动删除 0 条（驳回清单/黑白冲突/关键裸整域）
+- 待人工看可疑 101 条（只报告，未自动删）
 
 | 上游 | 结果 |
 |---|---|
@@ -11,58 +11,14 @@
 | kuner-allow | 新增 0，审查剔除 0 |
 | hg1 | 新增 0，审查剔除 214 |
 | hg2 | 新增 0，审查剔除 0 |
-| anti-ad | 新增 550，审查剔除 397 |
+| anti-ad | 新增 0，审查剔除 397 |
 | banad-dnslist | 新增 0，审查剔除 65 |
-| oisd-small | 新增 3932，审查剔除 200 |
+| oisd-small | 新增 0，审查剔除 200 |
+| awavenue | 新增 6，审查剔除 71 |
 
 ## 自动删除
 
-- `||kskwai.com^` — 审查驳回清单
-- `||gskwai.com^` — 审查驳回清单
-- `||bytegoofy.com^` — 审查驳回清单
-- `||minigame*-normal-lf.zijieapi.com^` — 审查驳回清单
-- `||mon11-misc-hl.fqnovel.com^$important` — 审查驳回清单
-- `||mon11-misc-lf.fqnovel.com^$important` — 审查驳回清单
-- `||mon3-misc-lf.fqnovel.com^$important` — 审查驳回清单
-- `||*-luckycat.byteimg.com^` — 审查驳回清单
-- `||*-pitaya-tos.pstatp.com^` — 审查驳回清单
-- `||*.ecombdimg.com^` — 审查驳回清单
-- `||*.pddpic.com^` — 审查驳回清单
-- `||3.cn^` — 审查驳回清单
-- `||api.gdhczc.com^` — 审查驳回清单
-- `||bdxiguaimg.com^` — 审查驳回清单
-- `||developer.xiaomi.com^` — 审查驳回清单
-- `||flaticon.com^` — 审查驳回清单
-- `||grocery-channel-api.meituan.com^` — 审查驳回清单
-- `||miniapi.ksapisrv.com` — 审查驳回清单
-- `||pingan.com^` — 审查驳回清单
-- `||unpkg.com^` — 审查驳回清单
-- `||*gslb.qianxun.com^` — 审查驳回清单
-- `||*pull.yximgs.com^` — 审查驳回清单
-- `||*shifen.com^` — 审查驳回清单
-- `||*video.fqnovelvod.com^` — 审查驳回清单
-- `||dun.163*` — 审查驳回清单
-- `||p*.douyinpic.com^` — 审查驳回清单
-- `||uu.163*` — 审查驳回清单
-- `||1lan.tv^` — 审查驳回清单
-- `||a.market.xiaomi.com^` — 审查驳回清单
-- `||bootcdn.net^` — 审查驳回清单
-- `||bootcss.com^` — 审查驳回清单
-- `||staticfile.org^` — 审查驳回清单
-- `*bytedns*` — 审查驳回清单
-- `*bytedance*` — 审查驳回清单
-- `*zijieapi*` — 审查驳回清单
-- `||*novel.byteimg.com^` — 审查驳回清单
-- `||*normal.fqnovel.com^` — 审查驳回清单
-- `||*lf.fqnovel.com^` — 审查驳回清单
-- `||*misc.fqnovel.com^` — 审查驳回清单
-- `*ks-cdn*` — 审查驳回清单
-- `||i.snssdk.com^$important` — 黑白冲突(白名单优先)
-- `||is.snssdk.com^$important` — 黑白冲突(白名单优先)
-- `*gifshow.com*` — 审查驳回清单
-- `*open*kuaishou*` — 审查驳回清单
-- `*kwai*` — 审查驳回清单
-- `*kuaishou*` — 审查驳回清单
+- 无
 
 ## 待人工看（按风险分）
 
@@ -166,3 +122,4 @@
 - [45] `*statisticslinks*` — 子串通配易误伤
 - [45] `*ecombdapi*` — 子串通配易误伤
 - [45] `*yumao.puata*` — 子串通配易误伤
+- [45] `*-be-pack-sign.pglstatp-toutiao.com*` — 子串通配易误伤

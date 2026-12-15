@@ -154464,3 +154464,14 @@ zcchyw*.xyz
 ||zt695womljuvuzthzn5qtbqvu3gt.cfd^
 ||zvomrjcwrwzut.site^
 ||zzz.zybee.ai^
+
+! ==========================================================================
+! [上游合并 2026-12-15] 秋风广告规则：新增 2 条纯域名 + 4 条通配符
+! 来源: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt
+! ==========================================================================
+||a0.app.xiaomi.com^
+||c.evidon.com^
+*-ad.sm.cn*
+*-ad.video.yximgs.com*
+*-ad.wtzw.com*
+*-be-pack-sign.pglstatp-toutiao.com*

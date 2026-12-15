@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # daily_merge_review.py — GitHub Actions 每日: 拉上游合并 + 自动审查。
 # 口径与本地 merge-ad-dns-upstreams.sh / review-cloud-rules.py 一致:
-#   上游 Kuner 黑/白 + 海哥 hg1/hg2 + anti-AD + banad dnslist + oisd small
+#   上游 Kuner 黑/白 + 海哥 hg1/hg2 + anti-AD + banad dnslist + oisd small + 秋风广告规则
 #   白名单优先; review-rejected.txt 驳回清单永久剔除; 关键主域裸整域不加;
 #   明确误杀形态 (业务/图片CDN/验证码/公共CDN/短子串通配) 新增不入黑名单;
 #   拿不准的存量可疑条目写入 REVIEW-REPORT.md 待人工看, 不自动删。
@@ -19,6 +19,7 @@ SOURCES = [
     ("block", "anti-ad", "https://anti-ad.net/domains.txt", "anti-AD"),
     ("block", "banad-dnslist", "https://raw.githubusercontent.com/damengzhu/banad/main/dnslist.txt", "banad DNS 规则"),
     ("block", "oisd-small", "https://small.oisd.nl/domainswild", "oisd small"),
+    ("block", "awavenue", "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt", "秋风广告规则"),
 ]
 CRITICAL_BARE = set("""example.com gifshow.com ksapisrv.com kwaizt.com kuaishouzt.com
 wsukwai.com yximgs.com kuaishou.com kwai.com kwaishop.com kuaixiaodian.com k-dyn.com

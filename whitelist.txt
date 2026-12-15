@@ -1,32 +1,7 @@
-! Title: 自用白名单（例外）
-! Description: 防止通用大规则集误杀 App 正常功能。AdGuard / AdGuard Home 的 @@ 例外语法。
-! 说明: 这里的规则优先级高于 blacklist.txt，也高于你订阅的其他过滤列表。
-!       导入方式与黑名单相同，作为一条独立的「自定义过滤列表 / 白名单订阅」加入即可。
-!
-! [整理 2026-12-13] 去重0条；连通性检测探测主机见文末分区。父域覆盖子域保留。
-! 【已去重】@@||父域^ 本身即匹配其所有子域（实测 zzz.coolapk.com 命中 @@||coolapk.com^），
-!          因此被父域覆盖的子域条目已删除，共 17 条。被删的条目在原位置留了注释备查。
-! $important 例外能压过同样带 $important 的拦截规则。
-
-! ==========================================================================
-! [酷安 CoolApk] 自身业务域名 —— 自营广告和业务接口同域，整域放行保住 App 可用
-! 已去重: account./image./static./dl.coolapk.com → 被 @@||coolapk.com^ 覆盖
-!         dl-v2./dl-cdn.coolapkmarket.com        → 被 @@||coolapkmarket.com^ 覆盖
-! ==========================================================================
 @@||coolapk.com^
 @@||coolapkmarket.com^
-
-! ==========================================================================
-! [酷安 CoolApk] QQ 登录 / 分享依赖的腾讯静态资源
-! ==========================================================================
 @@||i.gtimg.cn^
 @@||qzonestyle.gtimg.cn^
-
-! ==========================================================================
-! [酷安 CoolApk] 推送 / 一键登录 / 风控 / 支付 —— 属于功能依赖，不是广告
-! 已去重: api.tpns.tencent.com → 被 @@||tpns.tencent.com^ 覆盖
-!         open.e.189.cn          → 被 @@||e.189.cn^ 覆盖
-! ==========================================================================
 @@||tpns.tencent.com^
 @@||cmpassport.com^
 @@||e.189.cn^
@@ -34,15 +9,6 @@
 @@||cstaticdun.126.net^
 @@||log.wechatpay.cn^
 @@||shuzilm.cn^
-
-! ==========================================================================
-! [微信 WeChat] 防止 anti-AD 等通用规则集误杀微信正常功能
-! 这些域名被 anti-AD 收录了，但实测是微信的内容/DNS/传输依赖，不是广告
-! 已去重: dns./aedns./as./ilink./mp.weixin.qq.com → 被 @@||weixin.qq.com^ 覆盖
-!         long.open.weixin.qq.com → 被 @@||open.weixin.qq.com^ 覆盖
-! 说明: @@||weixin.qq.com^ 会把 ad.weixin.qq.com（个性化广告关闭入口）一起放行，
-!       而那个入口本来就属于「别拦」清单，方向一致。
-! ==========================================================================
 @@||weixin.qq.com^
 @@||dns.weixin.qq.com.cn^
 @@||qpic.cn^
@@ -51,11 +17,6 @@
 @@||wxapp.tc.qq.com^
 @@||servicewechat.com^
 @@||teg.tencent-cloud.net^
-
-! ==========================================================================
-! [今日水印相机] 防止 anti-AD 误杀业务域名、定位与推送
-! 注意不要写 @@||xhey.top^ —— 会把 ad.xhey.top 广告接口一起放行
-! ==========================================================================
 @@||net-cloud.xhey.top^
 @@||net-cloud-tx.xhey.top^
 @@||longmen.xhey.top^
@@ -77,16 +38,10 @@
 @@||gepush.com^
 @@||igexin.com^
 @@||getui.net^
-
-! ==========================================================================
-! [红果免费短剧] 防止 anti-AD 误杀红果的内容域名与资源热更新
-! 已去重: data.hicloud.com → 被 @@||hicloud.com^ 覆盖（见下面「通用放行」）
-! ==========================================================================
 @@||fqnovel.com^
 @@||fqnovelpic.com^
 @@||fqnovelstatic.com^
 @@||bytegecko.com^
-@@||byteimg.com^
 @@||bytednsdoc.com^
 @@||api.snssdk.com^
 @@||i.snssdk.com^
@@ -107,96 +62,43 @@
 @@||tnc3-alisc1.bytedance.com^
 @@||dt.dbankcloud.ru^
 @@||grs.dbankcloud.com^
-
-! ==========================================================================
-! 通用放行：只放行确实用得到的域名，不要图省事写 @@||qq.com^ 这种父域
-! 例外规则优先级高于拦截规则，放行父域会把黑名单里的广告子域一起放行
-! ==========================================================================
-! --- 腾讯云点播 / 直播（酷安视频播放依赖）---
 @@||myqcloud.com^
 @@||qcloud.com^
-! --- 阿里云（OSS / 推送）---
 @@||aliyuncs.com^
-! --- 微信登录与分享 ---
-! 已去重: open./long.open./mp.weixin.qq.com → 被 @@||weixin.qq.com^ 覆盖
 @@||res.wx.qq.com^
-! --- QQ 登录与分享 ---
 @@||openmobile.qq.com^
 @@||cgi.connect.qq.com^
 @@||imgcache.qq.com^
 @@||appsupport.qq.com^
-! --- 厂商推送通道 ---
 @@||xmpush.xiaomi.com^
 @@||msg.xiaomi.net^
 @@||ns.vivo.com^
 @@||ns.oplus.com^
 @@||api-push.meizu.com^
 @@||hicloud.com^
-! --- jsDelivr CDN（nora-adblock 云端更新用，2026-12-03）---
-! 黑名单里有 ||cdn.jsdelivr.net^，会把 jsDelivr 一起拦掉；nora-adblock 改走 jsDelivr 拉自建规则，须放行，否则更新失败。jsDelivr 是通用静态 CDN，不是广告。
 @@||cdn.jsdelivr.net^
-
-! ==========================================================================
-! [饿了么 / 淘宝闪购] 防止 ||elemecdn.com^ 这类父域规则把页面本体一起拦掉
-!
-! 机制（关键，别再踩）: AGH 除了过滤请求域名，还会对上游响应里的 CNAME 目标
-!   再做一次过滤 —— 见 internal/dnsforward/filter.go 的 filterDNSResponse()，
-!   它对 answer 里的 CNAME 目标和 A/AAAA 记录逐个 checkHostRules()。
-!   而 h5.ele.me / restapi.ele.me / perf.ele.me 的 CNAME 全都指向 *.elemecdn.com，
-!   所以「234」列表里的 ||elemecdn.com^ 会把 h5.ele.me 本尊一起拦掉
-!   （日志里表现为 h5.ele.me 的拦截规则是 ||elemecdn.com^，而不是 ele.me 的规则）。
-!   白名单对 CNAME 目标同样生效，所以放行 elemecdn.com 即可解开。
-!
-! 同理 tb.ele.me 的 CNAME 指向 *.alikunlun.com（阿里昆仑 CDN）。
-!
-! ⚠️ 不要图省事写 @@||ele.me^ —— 实测它会放行下面这些本该拦的广告埋点：
-!      adashx.ut.ele.me / v6-adashx.ut.ele.me / mobile-pubt.ele.me
-!      / web-ubt.ele.me / client-api.ele.me / newton-api.ele.me / grand.ele.me
-!    （黑名单里对应分节就是为此写的）
-! 已去重: cdn.ynuf.aliapp.org → 被 @@||ynuf.aliapp.org^ 覆盖
-! ==========================================================================
 @@||elemecdn.com^$important
 @@||h5.ele.me^$important
 @@||tb.ele.me^$important
 @@||restapi.ele.me^$important
 @@||waimai-guide.ele.me^$important
-! 阿里无痕验证（饿了么 H5 的风控组件 elecheck-h5-res 依赖）—— 拦了会领不到券
 @@||ynuf.aliapp.org^
-
-! ==========================================================================
-! [其他] 各 App 被通用规则集误杀的业务域名
-! 这些是各 App 被通用规则集误杀的业务域名。$important 沿用原写法。
-! ==========================================================================
-! --- 腾讯手游 / QQ 游戏 ---
 @@||gzawx.smoba.qq.com^$important
-! --- 同花顺（行情 / 推送 / 静态资源）---
 @@||10jqka.com.cn^
 @@||push.hexin.cn^$important
 @@||s.thsi.cn^$important
-! --- 平安健康 ---
 @@||mcore.health.pingan.com^$important
-! --- 蔚来（vemarsdev）---
 @@||zeus-api.vemarsdev.com^$important
-! --- 百货商城 ---
 @@||obs.3688baihuo.com^$important
-! --- 字节 CT 上报（属功能依赖，不是广告）---
 @@||ctobsnssdk.com^
-
-! --- 海哥 HG 规则自带放行（2026-11-27）---
 @@||sug.so.360.cn^
-
-! ==========================================================================
-! [海哥 HG 放行 hg2.txt 全量合并 2026-11-27] 来源 https://raw.githubusercontent.com/2771936993/HG/main/hg2.txt（328 条）
-! hg2 是 hg1 的配套放行单：白名单优先于黑名单，所以这 318 条会把 hg1 里误拦的正经域名放回来（如微博图片、百度地图、虎扑、抖音直播伴侣等）。
-! 其中 14 条会覆盖她自己原先的拦截（含 is.snssdk.com、aweme.snssdk.com、e.kuaishou.com 子域等），若广告回来或想拦回去，从此处删对应条目。
-! ==========================================================================
 @@||2h4j.cfmjsm.com^
 @@||321mh.com^
 @@||a.nel.cloudflare.com^
 @@||a.video.qq.com^
 @@||aaid.umeng.com^
 @@||access.d.xxpkg.com^
-@@||acs.m.taobao.com
+@@||acs.m.taobao.com^
 @@||activity.e.kuaishou.com^
 @@||activity.hsk.oray.com^
 @@||activity.kugou.com^
@@ -240,7 +142,7 @@
 @@||baishan.uosdk.biligame.net^
 @@||baoi.sanshuailiujiang.xyz^
 @@||bbs-img.hupu.com^
-@@||bbs.hupu.com
+@@||bbs.hupu.com^
 @@||blog.csdn.net^
 @@||bs1.360sres.com^
 @@||cc-api-data.adobe.io^
@@ -462,7 +364,7 @@
 @@||umwatson.events.data.microsoft.com^
 @@||unified-ter.hismarttv.com^
 @@||uosdk.biligame.com^
-@@||upload-as0.qbox.me
+@@||upload-as0.qbox.me^
 @@||v.hupu.com^
 @@||v1-vod.kwaicdn.com^
 @@||v2-cty02.kwaicdn.com^
@@ -508,18 +410,12 @@
 @@||ywb9.top^
 @@||zhan.vivo.com.cn^
 @@||zhanzhang.toutiao.com^
-
-! ==========================================================================
-! [Kuner DNS-Kuner 放行单对比合并 2026-11-27] 来源 https://raw.githubusercontent.com/Kuner-mw/DNS-Kuner/main/FilterRules/allowlist.txt（49 条）
-! 只合了其中 40 条正经 @@|| 规则；跳过 3 条正则（@@/.*weixin.*/ 等，太宽）和 1 条写错的（@@auni.telecome.cn^ 少了 |）；与黑名单无冲突。
-! ==========================================================================
-@@||*luna.douyin*.*
+@@||*luna.douyin*.*^
 @@||*m*.360buyimg.com^
 @@||aks.jdpay.com^
 @@||api*normal*fqnovel.com^
 @@||api-ks.wtzw.com^
 @@||appimg*dbankcdn.com^
-@@||baidu.com^
 @@||baidupcs.com^
 @@||camscanner.com^
 @@||captcha.95516.com^
@@ -527,10 +423,8 @@
 @@||developer.huawei.com^
 @@||device.95516.com^
 @@||f17.market.xiaomi.com^
-@@||gov.cn^
 @@||guid.tpns.tencent.com^
 @@||imgsrc.baidu.com^
-@@||jd.com^
 @@||lf-normal-gr-sourcecdn.bytegecko.com^
 @@||m.baidu.com^
 @@||m.jdjygold.com^
@@ -553,40 +447,11 @@
 @@||wxqcloud.qq.com.cn^
 @@||ykf.ichongqing.info^
 @@||zhuti.xiaomi.com^
-
-! ==========================================================================
-! [NTP 时间同步] 2026-11-28 —— pool.ntp.org 被黑名单拦了，小米8 对不上时，
-! NTP 域名放行后时钟才能同步；不影响广告拦截
-! ==========================================================================
 @@||pool.ntp.org^
 @@||time.android.com^
 @@||time.google.com^
 @@||ntp.aliyun.com^
-
-! ==========================================================================
-! [Kuner 通配符 2026-12-03] 放行通配符（自 Kuner-mw/DNS-Kuner FilterRules/allowlist.txt）
-! 来源: https://raw.githubusercontent.com/Kuner-mw/DNS-Kuner/main/FilterRules/allowlist.txt
-! 说明: 新增 1 条（另 8 条已在白名单里）。@@/.*weixin.*/ 是正则放行，AGH 生效，模块跳过。
-! ==========================================================================
-@@/.*weixin.*/
-
-! ==========================================================================
-! [保护 2026-12-03] example.com 永不拦截：测试域名，2026-12-03 已从黑名
-! 单删过一次，但 hg1 上游又把它加回来了。放在白名单里，白名单优先，
-! 以后任何上游再加它都会被放行挡住，不会再误拦。
-! ==========================================================================
 @@||example.com^
-
-! ==========================================================================
-! [抖音放行 2026-12-03] 抖音刷起来一直模糊、加载慢：查出来是规则拦的，
-! 105 个抖音相关域里 73 个被拦。图片 CDN（douyinpic / pstatp）、静态
-! 资源（douyinstatic）、视频 CDN（douyinvod / toutiaovod）、-lf 集群
-! API（amemv / toutiaoapi）与字节视频类接口（snssdk / bytedanceapi）。
-! 模块拦 DNS 是直接丢包不回包，每个被拦的域名都要等 DNS 超时，视频区
-! 就一直转不出来。这些是内容 CDN，DNS 分不出广告图和正片图，只能整域
-! 放行；Kuner 三条裸通配符（*snssdk* / *toutiao* / *bytedance*）不动，
-! 广告域继续拦。
-! ==========================================================================
 @@||douyinpic.com^
 @@||pstatp.com^
 @@||douyinstatic.com^
@@ -598,12 +463,6 @@
 @@||cdn-tos-cn.bytedance.net^
 @@||douyinvod.com^
 @@||toutiaovod.com^
-
-! ==========================================================================
-! [白名单追加 2026-12-04] 三源筛后服务必需域：新增 124 条
-! 来源: My Allow + Potterli20 allow.txt + edge-domains（6502 条被拦域里筛出 124 条服务必需，6298 条广告/统计/色情/仿冒不要，80 条待定未加）
-! 提案与理由见 ~/workspace/whitelist-additions-2026-12-04.txt
-! ==========================================================================
 @@||alt8-mtalk.google.com^
 @@||clientservices.googleapis.com^
 @@||digitalassetlinks.googleapis.com^
@@ -728,43 +587,17 @@
 @@||challenges.cloudflare.com^
 @@||img1.360buyimg.com.gslb.qianxun.com^
 @@||v2.oskwai.com^
-
-! ==========================================================================
-! [今日头条放行 2026-12-04] Kuner 通配符 *toutiao* 拦了整个头条 App，已从黑名单删掉；
-! 本节只放行仍被 hg1 精确规则拦着的字节 lf 接口（头条/抖音内容接口）
-! ==========================================================================
 @@||lf.snssdk.com^
-
-! ==========================================================================
-! [酷狗放行 2026-12-04] 全面检查发现 downmobile.kugou.com 仍被拦着，与已放行的
-! d.kugou.com 同为酷狗下载域（之前只放了 d.kugou.com，漏了这个）
-! ==========================================================================
 @@||downmobile.kugou.com^
-
-! ==========================================================================
-! [图片 CDN 放行 2026-12-04] 她报“所有软件图片加载很慢”，检查发现这 4 个图片 CDN 被拦着
-! （主图片 CDN 如 qpic.cn、alicdn.com、360buyimg.com、pstatp.com 等本身没被拦，慢的主因
-! 是模块丢弃被拦域名的 DNS 请求、每个要等超时；这 4 个是查到的确实被拦的图片域）
-! ==========================================================================
 @@||appimage.sinaimg.cn^
 @@||ali-ky.static.yximgs.com^
 @@||bj.bcebos.com^
 @@||sf1-cdn-tos.toutiaostatic.com^
-
-! ==========================================================================
-! [OTA 主机放行 2026-12-06，1.3.0 §2] 安全白名单收窄后只放具体主机，这三个 OTA
-! 主机同步放进云端白名单（云端可热更，比本地改文件快）；若以后上游规则拦了它们，
-! 白名单优先，放行仍生效。
-! ==========================================================================
 @@||ota.oneplus.com^
 @@||account.oneplus.com^
 @@||ota.coloros.com^
-@@||acs.m.taobao.com^
-@@||bbs.hupu.com^
-@@||upload-as0.qbox.me^
 @@||img.pinduoduo.com^
 @@||pddpic.com^
-@@||yangkeduo.com^
 @@||mapi.m.jd.com^
 @@||st.360buyimg.com^
 @@||dd-static.jd.com^
@@ -785,8 +618,6 @@
 @@||log.amemv.com^
 @@||mon11-misc.amemv.com^
 @@||p3-novel.byteimg.com^
-! [豆包商品跳转/字节电商 2026-12-13] 豆包商品卡点击加载卡住：电商接口域被拦。
-! 精准放行接口形态，不整域放行 doubao/ecombdapi/zijieapi；ads/log/mix/isaas 继续拦。
 @@||www.doubao.com^
 @@||ecom*-normal*.ecombdapi.com^
 @@||ec*-core-*.ecombdapi.com^
@@ -798,7 +629,6 @@
 @@||*-pitaya.bytetos.com^
 @@||frontier.snssdk.com^
 @@||p*.ecombdimg.com^
-! [WiFi连通性检测 2026-12-13] 无法访问互联网误报：captive portal/generate_204探测主机精准放行，不整域。
 @@||connectivitycheck.gstatic.com^
 @@||connectivitycheck.android.com^
 @@||clients3.google.com^

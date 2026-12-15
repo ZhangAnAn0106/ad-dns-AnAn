@@ -1,13 +1,3 @@
-! Title: 自用广告域名黑名单
-! Description: App 广告/追踪域名拦截规则（AdGuard / AdGuard Home 语法）
-! 说明: 每条规则上方都标注了来源 App 与 SDK。未启用的规则以 ! 开头注释保留，需要时删掉开头的 ! 即可。
-! 维护: 新增 App 请照抄现有分节格式，见 README。
-!
-! [整理 2026-12-13] 去重0条、删白名单冲突死规则603条（白名单优先本就不生效，$important保留）、删$importan拼写错2条；父域覆盖子域保留（IP层解析需要子域）。
-! ==========================================================================
-! [酷安 CoolApk 16.6.4] 穿山甲 / Pangle / GroMore / 巨量引擎（字节跳动，主广告源）
-! 广告平台: 穿山甲 / Pangle / GroMore / 巨量引擎
-! ==========================================================================
 ||pangolin-sdk-toutiao.com^
 ||pangolin-sdk-toutiao1.com^
 ||pangolin-sdk-toutiao-b.com^
@@ -17,8 +7,6 @@
 ||ad.toutiao.com^
 ||phoniex.toutiao.com^
 ||toutiaopage.com^
-! ||ctobsnssdk.com^   已注释：字节通用 SDK 域名（非纯广告），实测拦了会坏功能，
-!                      已在 whitelist.txt 整合分节放行。例外优先级更高，留着这条等于失效，故注释掉。
 ||applog.snssdk.com^
 ||rtapplog.snssdk.com^
 ||rtlog.snssdk.com^
@@ -31,12 +19,7 @@
 ||sf1-amtos-cdn.bytesmanager.com^
 ||apps.oceanengine.com^
 ||applog.bytedance.net^
-!||scc.bytedance.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||databyterangers.com.cn^
-
-! ==========================================================================
-! [酷安 CoolApk 16.6.4] 优量汇 / GDT / 腾讯广告
-! ==========================================================================
 ||gdt.qq.com^
 ||ugdtimg.com^
 ||gdtimg.com^
@@ -44,99 +27,21 @@
 ||union.eff.qq.com^
 ||tdid.m.qq.com^
 ||trace.qq.com^
-
-! ==========================================================================
-! [酷安 CoolApk 16.6.4] 快手广告 Ksad
-! ==========================================================================
 ||adkwai.com^
 ||e.kuaishou.com^
 ||e.kuaishou.cn^
-! fix54r7 2026-12-12: 以下四条裸整域误杀快手核心（api/push/直播/小店
-! 全在这些主域下，blocked.log 实证），注释停用，勿恢复；广告/日志子域
-! 规则（ulog.gifshow.com 等）在别处照常保留。合并脚本已加防加回。
-!||gifshow.com^
-!||ksapisrv.com^
-!||kwaizt.com^
-!||kuaishouzt.com^
-
-! ==========================================================================
-! [酷安 CoolApk 16.6.4] 广告聚合平台 TopOn / AnyThink
-! ==========================================================================
 ||anythinktech.com^
-
-! ==========================================================================
-! [酷安 CoolApk 16.6.4] 广告策略下发 / 点击追踪 / 反作弊上报
-! ==========================================================================
 ||statisticslinks.com^
 ||puata.info^
 ||birdgesdk.com^
-
-! ==========================================================================
-! 可选档：拦了更干净，但有副作用，需要时去掉行首的 !
-! ==========================================================================
-! [酷安] 抖音唤起与落地页 —— 拦了 App 内跳转抖音会失效
-!||open.douyin.com^
-!||v.douyin.com^
-! [酷安] 快手图片 CDN —— 拦了酷安里的快手内容图片会挂
-!||yximgs.com^
-! [酷安] 友盟统计 —— 是统计不是广告，友盟本身也做广告联盟，看个人取舍
-!||umeng.com^
-!||umengcloud.com^
-! [酷安] 小米广告 SDK（设备级，非本 App 自营）
-!||api.ad.xiaomi.com^
-!||sdkconfig.ad.xiaomi.com^
-! [酷安] 京东联盟 / 电商导流
-!||union-click.jd.com^
-!||knicks.jd.com^
-
-! ==========================================================================
-! [今日水印相机 com.xhey.xcamera 3.0.465.8] 广告
-! 广告接口: ad.xhey.top / ad-acc.xhey.top
-!       + 穿山甲/快手/TopOn/百度/1RTB 各 SDK
-! 亮点: 自家广告接口 ad.xhey.top 与业务域名 net-cloud.xhey.top / longmen.xhey.top
-!       完全分离 —— 可以直接拦掉，不影响拍照、水印、上传。
-! ==========================================================================
 ||ad.xhey.top^
 ||ad-acc.xhey.top^
-
-! --- 百度广告联盟 ---
 ||cpro.baidustatic.com^
-
-! --- 1RTB 广告交易平台（DSP/SSP）---
 ||1rtb.net^
 ||1rtb.com^
-
-! --- 巨量引擎广告统计 ---
 ||analytics.oceanengine.com^
 ||lf-event-manager.oceanengine.com^
-
-! --- 其他广告 ---
 ||universe.ad.live^
-
-! ==========================================================================
-! [今日水印相机] 可选档：崩溃上报 / 行为统计 / 推送 —— 不影响功能，属追踪
-! ==========================================================================
-!||volceapplog.com^
-!||sensorsdata.cn^
-!||sareport.xhey.top^
-!||android.bugly.qq.com^
-!||pro.bugly.qq.com^
-!||cloud.bugly.qq.com^
-!||rmonitor.qq.com^
-!||mta.qq.com^
-!||mdt.qq.com^
-!||h-adashx.ut.taobao.com^
-!||adash-emas.cn-hangzhou.aliyuncs.com^
-!||px.ucweb.com^
-!||thefatherofsalmon.com^
-!||htrace.wetvinfo.com^
-!||openinstall.io^
-
-! ==========================================================================
-! [红果免费短剧 com.phoenix.read 7.2.5.32] 广告请求 API —— 与内容域名分离，可安全拦截
-! 注意: 不要图省事拦整个 zijieapi.com —— mon/verify/gecko/relation/minigame
-!       等业务域名同域，拦了 App 会出问题。
-! ==========================================================================
 ||ad.zijieapi.com^
 ||ads.zijieapi.com^
 ||ads3-normal.zijieapi.com^
@@ -147,53 +52,13 @@
 ||ads5-normal-lf.zijieapi.com^
 ||ads5-normal-hl.zijieapi.com^
 ||ads5-normal-lq.zijieapi.com^
-! --- 穿山甲/GroMore SDK（2026-11-26 自海哥 HG 规则 hg1.txt 合并，仅取广告接口，内容域已排除；pangolin-sdk-toutiao.com 及其子域此前已在列，故不重复加）---
 ||pangolin16.sgsnssdk.com^
 ||ug.pangolin-dsp-toutiao.com^
 ||lf6-ad-union-sdk.pglstatp-toutiao.com^
 ||consult.oceanengine.com^
-
-! ==========================================================================
-! [红果免费短剧] 可选档：字节统计上报与推广下载 —— 不影响内容，但属追踪
-! ==========================================================================
-!||mon.snssdk.com^
-!||mon.zijieapi.com^
-!||log.zijieapi.com^
-!||applog.zijieapi.com^
-!||applog.snssdk.com^
-!||monsetting.toutiao.com^
-!||log3-applog.fqnovel.com^
-!||log5-applog.fqnovel.com^
-!||rtlog3-applog.fqnovel.com^
-!||rtlog5-applog.fqnovel.com^
-!||abtest-ch.snssdk.com^
-!||mcs.snssdk.com^
-!||mssdk.zijieapi.com^
-!||dm.toutiao.com^
-!||dm.bytedance.com^
-!||dm.pstatp.com^
-!||nativeapp.toutiao.com^
-!||dig.bdurl.net^
-!||dig.zjurl.cn^
-!||h.online-metrix.net^
-
-! ==========================================================================
-! [微信 WeChat 8.0.79] 微信广告
-!
-! 重要: 微信广告的请求、下发、点击落地页全部走 mp.weixin.qq.com
-!       (/cgi-bin/mmbiz-bin/recommend/timelinecard、?weixinadinfo=...),
-!       素材走 mmbiz.qpic.cn / wxsnsdythumb.wxs.qq.com —— 与正文、朋友圈内容同域，
-!       所以下面这些域名只能拦掉"上报"，拦不掉广告位本身。
-!       微信内嵌的广点通落地页/素材已被上面酷安分节的 gdt.qq.com / ugdtimg.com
-!       / e.qq.com / trace.qq.com 覆盖。
-! ==========================================================================
 ||ad.wx.com^
 ||pingjs.qq.com^
 ||btrace.qq.com^
-
-! ==========================================================================
-! 通用第三方广告与统计
-! ==========================================================================
 ||googlesyndication.com^
 ||doubleclick.net^
 ||googleadservices.com^
@@ -203,12 +68,6 @@
 ||appchannel.html5.qq.com^
 ||pmir.3g.qq.com^
 ||aegis.qq.com^
-
-! ==========================================================================
-! [饿了么 / 淘宝闪购] 广告与行为埋点 —— 拦了不影响领券和页面加载
-! ⚠️ 对应白名单里必须精确放行 ele.me 的子域，不要写 @@||ele.me^ ——
-!    例外规则优先级高于拦截规则，放行父域会把下面这些一起作废（实测已验证）
-! ==========================================================================
 ||adashx.ut.ele.me^
 ||v6-adashx.ut.ele.me^
 ||mobile-pubt.ele.me^
@@ -216,125 +75,19 @@
 ||h-adashx.ut.taobao.com^
 ||fourier.alibaba.com^
 ||fourier.taobao.com^
-
-! ==========================================================================
-! 明确不建议拦截（列在这里是为了提醒：通用规则集常拦这些，会坏功能）
-! 风控 / 验证码 / 一键登录 / 推送 / 支付 / 第三方登录
-! ==========================================================================
-! ||shuzilm.cn^            数美设备指纹 → 触发风控、验证码异常
-! ||id6.me^                数美/移动设备标识 → 同上
-! ||dun.163.com^           网易易盾验证码 → 登录验证失败
-! ||cstaticdun.126.net^    网易易盾静态资源
-! ||tpns.tencent.com^      腾讯移动推送 → 推送收不到
-! ||mpush-api.aliyun.com^  阿里移动推送 → 同上
-! ||cmpassport.com^        中国移动一键登录 → 登录失败
-! ||e.189.cn^              电信一键登录 → 登录失败
-! ||log.wechatpay.cn^      微信支付日志 → 支付异常风险
-! ||i.gtimg.cn^            QQ 登录/分享资源 → 第三方登录挂
-! ||qzonestyle.gtimg.cn^   QQ 空间样式资源 → 同上
-! ||api.coolapk.com^       酷安自身 API —— 自营广告也走这里，拦了整个 App 就废了
-!
-! --- 微信（通用规则集常误拦，注意核对）---
-! ||ad.weixin.qq.com^            微信「个性化广告」关闭入口，拦了就关不掉广告
-! ||ads.privacy.qq.com^          微信广告偏好设置页（wxoptout），同上
-! ||dns.weixin.qq.com^           微信私有 DNS 解析服务，拦了网络异常
-! ||dns.weixin.qq.com.cn^        同上
-! ||aedns.weixin.qq.com^         微信加速 DNS，anti-AD 会拦，属误伤
-! ||as.weixin.qq.com^            微信域名映射表里的正常业务域
-! ||apd-pcdnwxstat.teg.tencent-cloud.net^    微信 PCDN 传输（anti-AD 会拦，误伤）
-! ||apd-pcdnwxlogin.teg.tencent-cloud.net^   微信登录长连接，拦了掉线
-! ||apd-pcdnwxnat.teg.tencent-cloud.net^     微信 NAT 穿透，拦了连不上
-! ||wxs.qq.com^                  朋友圈缩略图 / 小程序静态资源 CDN
-! ||mmbiz.qpic.cn^               公众号正文与广告图片共用，拦了正文图也没了
-! ||mp.weixin.qq.com^            公众号文章本体
-!
-! --- 今日水印相机（不要拦，拦了功能就没了）---
-! ||xhey.top^                    整域 —— 会把 ad.xhey.top 广告接口一起放掉
-! ||net-cloud.xhey.top^          业务 API（上传/同步/团队）
-! ||net-cloud-tx.xhey.top^       业务 API
-! ||longmen.xhey.top^            业务 API（版本、活动、渠道）
-! ||h5.xhey.top^                 业务 H5（水印模板、活动页、广告投诉页）
-! ||static.xhey.top^             静态资源
-! ||xcamerares.xhey.top^         官方资源 CDN（阿里云 OSS）
-! ||member-ship.xhey.top^        会员
-! ||api.map.baidu.com^           百度地图定位 —— 水印要写经纬度
-! ||loc.map.baidu.com^           百度定位
-! ||ofloc.map.baidu.com^         百度定位
-! ||client.map.baidu.com^        百度地图
-! ||daup.map.baidu.com^          百度地图
-! ||openspeech.bytedance.com^    语音识别（水印语音输入）
-! ||getui.com^                   个推推送
-! ||gepush.com^                  个推推送
-! ||igexin.com^                  个推推送
-! ||getui.net^                   个推推送
-! ||api.snssdk.com^             红果正文内容接口 /api/novel/book/reader/content/v1 —— 别拦
-! ||i.snssdk.com^               红果金币任务/签到/桌面组件接口 /luckycat/novel/v1/* —— 别拦
-! ||ib.snssdk.com^              同上（备用）
-! ||is.snssdk.com^              设置接口 /service/settings/v3/ —— 别拦
-! ||zijieapi.com^                整域 —— mon/verify/gecko/relation/minigame 等业务域名同域
-! ||api.fqnovel.com^             内容 API
-! ||api5-normal.fqnovel.com^     内容 API（含 -lf/-hl/-lq 区域变体）
-! ||reading.snssdk.com^          内容 API
-! ||i.snssdk.com^                内容 API
-! ||is.snssdk.com^               内容 API
-! ||gecko.zijieapi.com^          字节资源热更新(Gecko)，拦了 UI 资源可能加载失败
-! ||gecko.snssdk.com^            同上
-! ||fqnovelpic.com^              封面图 CDN
-! ||lf3-reading.fqnovelpic.com^  封面图 CDN
-! ||p1-reading.byteimg.com^      封面图 CDN
-! ||p3-novel.byteimg.com^        封面图 CDN
-! ||bytegecko.com^               视频/资源 CDN
-! ||lf3-reading.fqnovelstatic.com^  静态资源
-
-! ==========================================================================
-! [番茄小说 com.dragon.read] 广告规则
-! ==========================================================================
-! --- 启用：广告素材 / 广告活动 / 广告平台 ---
 ||activity-ag.awemeughun.com^
 ||api.iegadp.qq.com^
 ||byteorge.com^
 ||v6-novelapp.ixigua.com^
 ||novelapp.ixigua.com^
 ||default.ixigua.com^
-!
-! --- 启用（配置下发 / 风控类，如遇功能异常优先注释掉这三条）---
 ||tnc3-alisc1.snssdk.com^
 ||tnc3-aliec2.snssdk.com^
 ||security-lq.snssdk.com^
-!
-! --- 未启用：已有证据表明拦了会坏功能或与白名单打架 ---
-! ||p6-ad-sign.byteimg.com^          广告签名（dig 得 162.128.226.8）；但 whitelist.txt 有
-!                                    @@||byteimg.com^（封面图 CDN），AGH 里 @@ 优先级更高
-!                                    → 这条必然失效。要真拦需写成 $important。
-! ||p9-ad-sign.byteimg.com^          同上
-! ||i.snssdk.com^                    番茄/红果金币任务、签到、桌面组件 —— 见下方「明确不建议拦截」节
-! ||i-lq.snssdk.com^                 同上（-lq 区域变体，dig 得 155.102.180.251）
-! ||is.snssdk.com^                   设置接口 /service/settings/v3/ —— 同上
-! ||mcs.snssdk.com^                  配置下发，红果节已有注释
-! ||dig.bdurl.net^                   短链解析，红果节已有注释
-! ||msync-im1-vip6-std.easemob.com^  环信 IM 长连接（dig 得 39.97.194.36）—— 客服/私信会掉线
-! ||apd-pcdnwxlogin.teg.tencent-cloud.net^  微信登录长连接（dig 得 0.0.0.1，已被腾讯自己黑洞）
-!                                    见下方「明确不建议拦截」节，拦了微信掉线
-! ||bytedance.com^                   整域太激进，会连带 openspeech 等必要域（白名单里只救了那一个）
-! ||pstatp.com^                      字节图片/视频 CDN 整域，拦了图全没；只保留 sf3-ttcdn-tos 精确条目
-!
-! 注: 按 IP 段和按路径拦截 DNS 层做不了，需在其他层实现，涉及域名上面已按域覆盖
-
-! ==========================================================================
-! [今晚自定义规则 2026-11-24 22:50-2026-11-25 02:22] 按软件分组
-! 来源: 小米8 AGH 自定义规则，共 70 条；其中 6 条已在上面黑名单里，不重复加，
-!       下面是新加的 64 条。带 $important 的 5 条在白名单里有放行条目，
-!       不加 $important 会被白名单压住、拦不住；i/is.snssdk.com 拦了可能
-!       影响红果金币任务/设置，先按 AGH 自定义规则时的状态保留，留意一下。
-! ==========================================================================
-
-! --- 红果免费短剧广告 ---
 ||v6-reading-ad.qznovelvod.com^
 ||v26-reading-ad.qznovelvod.com^
 ||v95-se-zjwztc-reading-ad.qznovelvod.com^
 ||*-reading-ad.qznovelvod.com^
-
-! --- 红果小游戏 ---
 ||minigame3-normal-lf.zijieapi.com^
 ||minigame5-normal-lf.zijieapi.com^
 ||lf3-mgsdk-sign.dailygn.com^
@@ -343,19 +96,13 @@
 ||gms-api.bytedance.com^
 ||img.gamecenter.qq.com^
 ||de.ad.gameley.com^
-
-! --- 字节穿山甲广告 ---
 ||pangolin-dsp-toutiao.com^
 ||pangolin-dsp-toutiao-b.com^
 ||pglstatp-toutiao-b.com^
 ||zlink.ugsdk.cn^
-
-! --- 字节广告签名（白名单放行了 byteimg.com，需 $important 才拦得住）---
 ||p3-ad-sign.byteimg.com^$important
 ||p6-ad-sign.byteimg.com^$important
 ||p9-ad-sign.byteimg.com^$important
-
-! --- 字节追踪与推广 ---
 ||mon.toutiaocloud.net^
 ||mon.toutiaocloud.com^
 ||i-lq.snssdk.com^
@@ -370,11 +117,7 @@
 ||sdktt.data.comfylink.com^
 ||seeds-open.comfylink.com^
 ||tt-appinsight-web-openapi.ttyuyin.com^
-
-! --- 腾讯广告与追踪 ---
 ||trace.inlong.qq.com^
-
-! --- OPPO 系统追踪 ---
 ||uc-track-gl.heytapmobi.com^
 ||obus-cn.dc.heytapmobi.com^
 ||obus-dc20123-cn.heytapmobi.com^
@@ -383,7 +126,6 @@
 ||obus-dctech-cn.heytapmobi.com^
 ||obus-conf-cn.heytapmobi.com^
 ||mdp-usertrace-cn.heytapdownload.com^
-! --- OPPO 广告补（2026-12-05 主题商店开屏）：AdX/uapi/sapi 各区变体 + dc 配置埋点，均不在白名单 ---
 ||sapi.ads.oppomobile.com^
 ||wifi.ads.oppomobile.com^
 ||adx-id.ads.oppomobile.com^
@@ -409,17 +151,11 @@
 ||conff.dc.oppomobile.com^
 ||conf-in.dc.heytapmobi.com^
 ||dragate-in-dc.heytapmobile.com^
-
-! --- vivo 系统 ---
 ||ssp.vivo.com.cn^
 ||appstoreonrt-stsdk.vivo.com.cn^
 ||api-stsdk.vivo.com.cn^
-
-! --- 阿里妈妈 Tanx（舒肤佳广告走这条）---
 ||tanx.com^
 ||wagbridge.alsc-prd.tanx.com.gds.alibabadns.com^
-
-! --- 其他 App：美柚、叠纸、SkyEngine、WiFi 万能钥匙 SDK 等 ---
 ||mmonitor.meiyou.com^
 ||ads-monitoring.papegames.com^
 ||ingest-all-bj.skyengine.com.cn^
@@ -428,51 +164,17 @@
 ||abtest-client.skyengine.com.cn^
 ||vhs.wwstat.com^
 ||log-sdk.clickwifi.net^
-
-! --- 系统遥测：Windows、NVIDIA ---
 ||settings-win.data.microsoft.com^
 ||events.telemetry.data.nvidia.cn^
-
-! ==========================================================================
-! [红果 7.4.5.32 代码里翻到的广告域 2026-11-25] 6 条
-! 来源: 红果 APK 代码分析（26 个 dex），与已有黑名单去重后新增。
-! 注意: OceanEngine 这 5 条是字节广告投放平台域名，代码里是平台 URL，
-!       不是实测流量里出现过的广告请求，拦了短期内可能看不到效果。
-! ==========================================================================
-
-! --- 字节广告统计 ---
 ||lf3-analytics.bytescm.com^
-
-! --- 巨量引擎（字节广告投放平台）---
 ||ad.oceanengine.com^
 ||brand.oceanengine.com^
 ||clue.oceanengine.com^
 ||leads.oceanengine.com^
 ||oceanengine.com^
-
-! ==========================================================================
-! [不确定 4 条 2026-11-25] 她中午已在 AGH 自定义里拦过、说没什么感觉，
-! 现按她要求加进仓库。注意: aweme.snssdk.com 是抖音共用域名，
-! 整域拦可能影响红果里的抖音分享/登录，留意；其余 3 条用途不明，
-! 代码里只有裸字符串、无广告上下文，效果待实测验证。
-! ==========================================================================
-
-! --- 不确定：抖音共用 / 用途不明 ---
 ||scsjsd.com^
 ||luckydog.snssdk.com^
 ||iccvlog.com^
-
-! ==========================================================================
-! [abclq/home-dns-adblock 精确 75 条合并 2026-11-26] 新增 45 条
-! 来源: abclq/home-dns-adblock dist/adguard-dns.txt（精确规则，真实设备 DNS 日志），
-!       与自建黑名单去重后新增；上游 949 条不合并，那部分已有 8 条大名单覆盖。
-! 已排除 5 条，见本节末尾注释：dns.alidns.com / doh.pub（公共 DoH，拦了会坏解析）、
-! webcast5-open-hl.douyin.com 两条（抖音直播，拦了坏直播）、
-! apd-pcdnwxlogin.teg.tencent-cloud.net（微信登录，白名单里有父域）。
-! 番茄日志 10 条带 $important：白名单 @@||fqnovel.com^ 会压住它们，不加 $important 等于失效。
-! ==========================================================================
-
-! --- 红果/番茄阅读广告 v5/v9/v11/v13/v96（qznovelvod.com，v6/v26 已有） ---
 ||v5-reading-ad.qznovelvod.com^
 ||v9-reading-ad.qznovelvod.com^
 ||v11-reading-ad.qznovelvod.com^
@@ -480,18 +182,12 @@
 ||v96-reading-ad.qznovelvod.com^
 ||v5-bd-daily-reading-ad.qznovelvod.com^
 ||v5-se-sjy-daily-reading-ad.qznovelvod.com^
-
-! --- 字节小游戏广告（minigame3/5，hl/lq；lf 已有） ---
 ||minigame3-normal-hl.zijieapi.com^
 ||minigame3-normal-lq.zijieapi.com^
 ||minigame5-normal-hl.zijieapi.com^
 ||minigame5-normal-lq.zijieapi.com^
-
-! --- 字节追踪 tnc ---
 ||tnc0-aliec2.zijieapi.com^
 ||tnc0-alisc1.zijieapi.com^
-
-! --- 番茄/红果日志埋点（$important，压住 @@||fqnovel.com^ 白名单） ---
 ||log3-applog-lf.fqnovel.com^$important
 ||log5-applog-hl.fqnovel.com^$important
 ||log5-applog-lf.fqnovel.com^$important
@@ -499,21 +195,13 @@
 ||rtlog3-applog-lf.fqnovel.com^$important
 ||rtlog5-applog-hl.fqnovel.com^$important
 ||rtlog5-applog-lf.fqnovel.com^$important
-
-! --- 小红书 ---
 ||apm-native.xiaohongshu.com^
 ||lng.xiaohongshu.com^
 ||spider-tracker.xiaohongshu.com^
-
-! --- 友盟埋点 ---
 ||cnlogs.umeng.com^
 ||errnewlog.umeng.com^
 ||ossnt-errlog.umeng.com^
 ||ulogs.umeng.com^
-
-! --- 腾讯广告日志 ---
-
-! --- 其他：小红书广告 CDN / 字节 / 小米小爱追踪等 ---
 ||ads-vp5.xhscdn.com^
 ||comfylink.com^
 ||jomoxc.com^
@@ -527,21 +215,6 @@
 ||wuchuyun.com^
 ||xinqiucc.com^
 ||ydycdn.com^
-
-! --- 本次排除，未加： ---
-! ||dns.alidns.com^   公共 DoH，拦了会坏解析
-! ||doh.pub^   公共 DoH，拦了会坏解析
-! ||webcast5-open-hl.douyin.com^   抖音直播，拦了坏直播
-! ||webcast5-open-hl.douyin.com.c.dsa.cdnbuild.net^   同上
-! ||apd-pcdnwxlogin.teg.tencent-cloud.net^   微信登录，白名单有父域
-
-! ==========================================================================
-! ==========================================================================
-! [海哥 HG 规则 hg1.txt 全量同步 2026-11-29] 来源 https://raw.githubusercontent.com/2771936993/HG/main/hg1.txt（13254 条，上游最后同步 2026-11-28 01:15:05；本次新增 7 条、删 8 条）
-! 新增：271766ghtsj.tdtgawc.com、271766ghtsj.yvhavuc.com、c0d811ae.lm-dns.com、dongqiudi.com、g031e13.cdn.lm-dns.com、htcc.lmzz.lm-dns.com、shibo27.app
-! 删：1988ad.shibo27.app、www.shibo27.app、shibo27.app.361cyd.net、download.shirui1004.com.gccdn.net、device/dab/stat/im-ap.dongqiudi.com（上游已用父域 dongqiudi.com / shibo27.app 覆盖）
-! 注意：其中含会断正片/白名单的规则（如拦列表接口 api5-normal-lf.fqnovel.com、拦整个 bytedance.com），已按她要求整份加入；若红果打不开，从此处删对应条目，白名单（fqnovel.com / byteimg.com 等）优先于黑名单。
-! ==========================================================================
 ||271766ghtsj.yvhavuc.com^
 ||271766ghtsj.tdtgawc.com^
 ||htcc.lmzz.lm-dns.com^
@@ -840,110 +513,105 @@
 ||*-jor0b302fdhgwnccw8g.com^
 ||*-jor657bolf.com^
 ||*-ni57dn7z.c.2mdn-cn.net^
-!||*-pitaya.bytetos.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||*-sign.dailygn.com^
-||*.07879.com^
-||*.0kkkkkt.com^
-||*.11000.vip^
-||*.1156.com^
-||*.11cname.cn^
-||*.19pgldy0324.cc^
-||*.3044.com^
-||*.3280.com^
-||*.3290.com^
-||*.3359.com^
-||*.365111.com^
-||*.3658888.com^
-||*.4393.cc^
-||*.5163.com^
-||*.51xinlong.com^
-||*.608.com^
-||*.608.vip^
-||*.6163.com^
-||*.6s92zs2tg.bar^
-||*.6y9u3.com^
-||*.7163.com^
-||*.731.tv^
-||*.73788685.com^
-||*.76065.com^
-||*.83084.com^
-||*.9527.com^
-||*.9570.me^
-||*.98cdn.cn^
-||*.9982.com^
-||*.99839966.com^
-||*._https.*.*^
-||*.a1.initjj.com^
-||*.anythinktech.com^
-||*.asuj.cn^
-||*.atvtkf.com^
-||*.azvjflj.cn1^
-||*.azvjflj.cn^
-||*.bet333.com^
-||*.bet555.com^
-||*.bnubmx.top^
-||*.bob.com^
-||*.bt66.tv^
-||*.by6.app^
-||*.cdnhwc22.com^
-||*.cj3bb.top^
-||*.dhanvgx.com^
-||*.dzi43.com^
-||*.easyland.club^
-||*.fastliii.com^
-||*.fn03.vip^
-||*.gf.app^
-||*.hotb0faycilt.com^
-||*.i643g.com^
-||*.j0h2sh.com^
-||*.jiubili.com^
-||*.jomoxc.com^
-||*.kaiyun.com^
-||*.leqi2015.com^
-||*.ly413n5hh.cc^
-||*.my3w.com^
-||*.nt.app^
-||*.nvpuse.com^
-||*.nvpuwo.com^
-||*.ogbphfs.cn^
-||*.opstatistics.cn^
-||*.ph2dw0.com^
-||*.qczb.app^
-||*.qiyouzy.com^
-||*.qp666.com^
-||*.qwegjv0g.com^
-||*.rayjump.com^
-||*.snwd6t.top^
-||*.svip-cdn.com^
-||*.sxzb.app^
-||*.texcn.cn^
-||*.th.app^
-||*.txzb.app^
-||*.tz.app^
-||*.tz3.iflvopx.net^
-||*.urlshare.cn^
-||*.v1d.pkoplink.com^
-||*.volcsiriusbd.com^
-||*.w9k.cn^
-||*.wcar.net.cn^
-||*.wm7d61n70.cc^
-||*.x.bsgslb.cn^
-||*.xb.app^
-||*.xs163.net^
-||*.yabo.com^
-||*.ybvip.com^
-||*.yghd360.com^
-||*.yjzb.app^
-||*.yjzb.tv^
-||*.yl.vip^
-||*.ynrsksw.cn^
-||*.yxzb.tv^
-||*.zhiyileiju.cn^
-||*.zhonghuamingxue.com^
+||07879.com^
+||0kkkkkt.com^
+||11000.vip^
+||1156.com^
+||11cname.cn^
+||19pgldy0324.cc^
+||3044.com^
+||3280.com^
+||3290.com^
+||3359.com^
+||365111.com^
+||3658888.com^
+||4393.cc^
+||5163.com^
+||51xinlong.com^
+||608.com^
+||608.vip^
+||6163.com^
+||6s92zs2tg.bar^
+||6y9u3.com^
+||7163.com^
+||731.tv^
+||73788685.com^
+||76065.com^
+||83084.com^
+||9527.com^
+||9570.me^
+||98cdn.cn^
+||9982.com^
+||99839966.com^
+||a1.initjj.com^
+||asuj.cn^
+||atvtkf.com^
+||azvjflj.cn1^
+||azvjflj.cn^
+||bet333.com^
+||bet555.com^
+||bnubmx.top^
+||bob.com^
+||bt66.tv^
+||by6.app^
+||cdnhwc22.com^
+||cj3bb.top^
+||dhanvgx.com^
+||dzi43.com^
+||easyland.club^
+||fastliii.com^
+||fn03.vip^
+||gf.app^
+||hotb0faycilt.com^
+||i643g.com^
+||j0h2sh.com^
+||jiubili.com^
+||kaiyun.com^
+||leqi2015.com^
+||ly413n5hh.cc^
+||my3w.com^
+||nt.app^
+||nvpuse.com^
+||nvpuwo.com^
+||ogbphfs.cn^
+||opstatistics.cn^
+||ph2dw0.com^
+||qczb.app^
+||qiyouzy.com^
+||qp666.com^
+||qwegjv0g.com^
+||rayjump.com^
+||snwd6t.top^
+||svip-cdn.com^
+||sxzb.app^
+||texcn.cn^
+||th.app^
+||txzb.app^
+||tz.app^
+||tz3.iflvopx.net^
+||urlshare.cn^
+||v1d.pkoplink.com^
+||volcsiriusbd.com^
+||w9k.cn^
+||wcar.net.cn^
+||wm7d61n70.cc^
+||x.bsgslb.cn^
+||xb.app^
+||xs163.net^
+||yabo.com^
+||ybvip.com^
+||yghd360.com^
+||yjzb.app^
+||yjzb.tv^
+||yl.vip^
+||ynrsksw.cn^
+||yxzb.tv^
+||zhiyileiju.cn^
+||zhonghuamingxue.com^
 ||*3006.oss-acc^
 ||*878wan-com-idvjkib.qiniudns.com^
 ||*lkie16161lneonhdhdcc.com^
-||/7gq78s4ltrea/^
 ||00.y6666465.vip^
 ||00.y7124965.vip^
 ||000*.com^
@@ -958,7 +626,6 @@
 ||000uuuu.com^
 ||000xiazai3.i643g.com^
 ||001.tscopy.cn^
-||0019a^
 ||002st.top^
 ||004477.com^
 ||005www11w.top^
@@ -1092,7 +759,7 @@
 ||10.jsjietui.com^
 ||10086.cscsearch.com^
 ||100uc.com^
-||101.201.224.23
+||101.201.224.23^
 ||101.36.113.236^
 ||101.66.162.108^
 ||101.66.162.109^
@@ -1126,16 +793,16 @@
 ||103.204.13.45^
 ||103.204.13.57^
 ||103.231.15.143^
-||103.24.205.161
-||103.24.205.162
-||103.24.205.163
-||103.24.205.164
-||103.24.205.165
-||103.24.205.225
-||103.24.205.226
-||103.24.205.227
-||103.24.205.228
-||103.24.205.229
+||103.24.205.161^
+||103.24.205.162^
+||103.24.205.163^
+||103.24.205.164^
+||103.24.205.165^
+||103.24.205.225^
+||103.24.205.226^
+||103.24.205.227^
+||103.24.205.228^
+||103.24.205.229^
 ||103.24.54.126^
 ||103.24.54.149^
 ||103.24.55.236^
@@ -1237,7 +904,7 @@
 ||112-6-231-57.volcsirius.com^
 ||112.17.62.85^
 ||112.18.25.20^
-||112.19.11.230
+||112.19.11.230^
 ||112.213.108.113^
 ||112.213.108.114^
 ||112.29.230.13^
@@ -1505,8 +1172,8 @@
 ||150.158.224.195^
 ||1515tc.wmvlkq.com^
 ||15399.loan^
-||154.19.200.246
-||154.19.201.138
+||154.19.200.246^
+||154.19.201.138^
 ||154.197.15.223^
 ||154.197.15.236^
 ||154.197.16.86^
@@ -1539,7 +1206,7 @@
 ||154.31.225.103^
 ||154.31.225.104^
 ||154.37.223.4^
-||154.38.121.51
+||154.38.121.51^
 ||154.38.66.10^
 ||154.38.66.78^
 ||154.39.104.163^
@@ -1820,7 +1487,7 @@
 ||199.96.59.95^
 ||199by.com^
 ||199tl.com^
-||19R.net^
+||19r.net^
 ||1b42.6t.com^
 ||1bb791a2.hb924031.cc.cname.scname.com^
 ||1bl4.880.net^
@@ -1949,7 +1616,7 @@
 ||206.119.104.46^
 ||206.119.104.47^
 ||206.119.104.48^
-||206.119.105.12
+||206.119.105.12^
 ||206.119.115.170^
 ||206.119.122.12^
 ||206.119.122.13^
@@ -1989,7 +1656,6 @@
 ||216.180.227.132^
 ||216.180.227.133^
 ||216.180.227.134^
-||216.239.35.0/24^
 ||21604.vip^
 ||218.29.50.234^
 ||2194526c.sfszat.com^
@@ -2212,7 +1878,6 @@
 ||2939.yl.ag^
 ||2939oo.com^
 ||295cdn.dns^
-||295cdn^
 ||299ad.5080133167601.cc^
 ||299f.net^
 ||29b08169.skr001.cc^
@@ -2362,7 +2027,6 @@
 ||31004af7.cdnhwcpsd13.com^
 ||310win.com^
 ||311034.xyz^
-||3132372e302e302e31^
 ||31356.vip^
 ||314jbzsw4nv4.openinstalljs.com.eo.dnse3.com^
 ||315.wefaceapp.com^
@@ -2454,7 +2118,7 @@
 ||36.156.169.70^
 ||36.156.184.113^
 ||36.156.184.48^
-||36.156.184.95
+||36.156.184.95^
 ||36.156.184.97^
 ||36.158.247.176^
 ||36.158.247.185^
@@ -3015,7 +2679,6 @@
 ||5967gg2.vip^
 ||5976083.com^
 ||5976087.com^
-||5976m45com^
 ||5976tp.com^
 ||597773zzr.com^
 ||59be.cl.app^
@@ -3023,7 +2686,7 @@
 ||5a1m.yl.ag^
 ||5a4r.011.com^
 ||5aggzs8vci7.18268698.cc^
-||5b1be7c1.68848616.com
+||5b1be7c1.68848616.com^
 ||5b2d.smk.3145cn.com^
 ||5b3z.6t.com^
 ||5d6f.xinfeng520.com^
@@ -3071,7 +2734,7 @@
 ||5wzb.yide.com^
 ||5x3q6t.vip^
 ||5x7fjwz1-201548151.ap-northeast-1.elb.amazonaws.com^
-||5zdw5d.yiqichuanbo.comhgzs.uunat.com
+||5zdw5d.yiqichuanbo.comhgzs.uunat.com^
 ||5zjl.6t.com^
 ||5zktxwue.fivebullpro.com^
 ||6.52gao3143d.cc^
@@ -3122,7 +2785,7 @@
 ||626866666.com^
 ||62842765.com^
 ||628898az1.com^
-||6299.APP^
+||6299.app^
 ||6299.cc^
 ||6299.com^
 ||6299.vip^
@@ -3271,7 +2934,7 @@
 ||6vft.xb.app^
 ||6w1i.7790.com^
 ||6wad.8890.com^
-||6wcu4ytf.xiaohongshu-mycdn.com
+||6wcu4ytf.xiaohongshu-mycdn.com^
 ||6wsdg.c0stjk.com^
 ||6xn.co^
 ||6ya9.k8.com^
@@ -3449,7 +3112,7 @@
 ||812b48eb-dnsotls-ds.metric.gstatic.com^
 ||813.net^
 ||81334.cyou^
-||81Y36.com^
+||81y36.com^
 ||81vlx7.vip^
 ||81y119.com^
 ||81y130.com^
@@ -3776,7 +3439,6 @@
 ||996pk.yjdpj.com^
 ||9982.am^
 ||9982.cccccgfhturt888.com^
-||9982.com^
 ||9982.la^
 ||9982.lllurhf5566.com^
 ||9982.xuekazhijia.com^
@@ -3795,7 +3457,7 @@
 ||99hh69.com^
 ||99j.shashenemo.top^
 ||99mbh583.99636808.com^
-||9PG.app^
+||9pg.app^
 ||9a6cds03.com^
 ||9adl.com^
 ||9asdfyusf5ws.njgxxc.com^
@@ -3863,14 +3525,14 @@
 ||9ysk.cl.app^
 ||9zrk.8890.com^
 ||9zw0t7.jiasu02.com^
-||BG08.CC^
-||GBABXW.VIP^
-||H69.CC^
-||HG321.CC^
-||I9z.cn^
-||IMTY.US^
-||JK98.CC^
-||VRQVN.APP^
+||bg08.cc^
+||gbabxw.vip^
+||h69.cc^
+||hg321.cc^
+||i9z.cn^
+||imty.us^
+||jk98.cc^
+||vrqvn.app^
 ||a.a5y9c.com^
 ||a.adtng.com^
 ||a.asyysy.com^
@@ -4011,9 +3673,8 @@
 ||abtest.z.qingting.fm^
 ||abtestvm.bytedance.com^
 ||abtfliping.top^
-||abvg78uero.coalmo.com
-||abvg78uero.coalmo.com.cdngtm.com^.cdngtm.com^
 ||abvg78uero.coalmo.com^
+||abvg78uero.coalmo.com.cdngtm.com^
 ||ac.ac.d.xxpkg.com^
 ||ac010.cn^
 ||ac1.dcloud.net.cn^
@@ -4385,7 +4046,6 @@
 ||ap3.agora.io^
 ||apay888.com^
 ||apd-vlive.apdcdn.tc.qq.com^
-||aphone_pv_log.kltb.com.cn^
 ||api-access.pangolin-sdk-toutiao-b.com^
 ||api-access.pangolin-sdk-toutiao.com^
 ||api-access.pangolin-sdk-toutiao1.com^
@@ -4643,7 +4303,7 @@
 ||app889.xyz^
 ||appapi.51job.com^
 ||appb-zyenyz.aonifk.com^
-||appcache.kkmh.com
+||appcache.kkmh.com^
 ||appcenter.ms^
 ||appcloud.zhihu.com^
 ||appdownload.ys7.com^
@@ -4922,7 +4582,7 @@
 ||be0l.yl.ag^
 ||be5htf7u.jdr089.xin^
 ||beacon-ad.ztgame.com^
-||beacon-ad.ztgame.comhgzs.uunat.com
+||beacon-ad.ztgame.comhgzs.uunat.com^
 ||beacon-h2.ztgame.com^
 ||beacon.sina.com.cn^
 ||beacon.ztgame.com^
@@ -4987,7 +4647,7 @@
 ||bkvv.video.qq.com^
 ||blb6xe.vip^
 ||bldmx.cn^
-||bll5.com^-
+||bll5.com^
 ||blo4.ag8.com^
 ||blog.meow.tg^
 ||bluemoon-up-src.ezone-h5.com^
@@ -5092,7 +4752,7 @@
 ||bwvafk.yrqmtgwldcq.com^
 ||bx280.com^
 ||bxackzj.icu^
-||bxv8gqik.slt.sched.tdnsv8.com
+||bxv8gqik.slt.sched.tdnsv8.com^
 ||bxz4.011.com^
 ||by01.app^
 ||by04.app^
@@ -5104,8 +4764,7 @@
 ||bydsp30.com^
 ||byoc.143.cc^
 ||bypb.7klyd.com^
-!||bytedance.com^ ! 2026-12-13 裸整域护栏注释停用（子域规则保留）
-||byteshieldcdn.com.
+||byteshieldcdn.com^
 ||bytetcc.com^
 ||byteww.com^
 ||byvlph.xyz^
@@ -5149,11 +4808,11 @@
 ||c2xx.cc^
 ||c3-cache.browser.miui.com^
 ||c378acd.v5n37cpm.top^
-||c3dc62c5.11286381.com
+||c3dc62c5.11286381.com^
 ||c44i.83084.com^
 ||c4eb2dsa.imgicp888.jsydns15.com^
 ||c51.cn^
-||c5I.cn^
+||c5i.cn^
 ||c5f.cn^
 ||c5l.cn^
 ||c5r5oe.cn^
@@ -5338,8 +4997,6 @@
 ||cdn.yansong.biz^
 ||cdn.yuanbaobaoxian.com^
 ||cdn.zhifengjt.com^
-||cdn.zhiyileiju.cn/*.jpeg
-||cdn.zhiyileiju.cn/*.jpg
 ||cdn.zhiyileiju.cn^
 ||cdn.zrb.net^
 ||cdn1.007cdn.cfd^
@@ -5371,7 +5028,6 @@
 ||cdndns66.com^
 ||cdnfilev1.qukufun.com^
 ||cdngwc.club^
-||cdnhwc22.com^
 ||cdnjs8888.com^
 ||cdnqhzs.51aiwan.com^
 ||cdocker401.com^
@@ -5580,7 +5236,6 @@
 ||connect.facebook.net^
 ||connectivitycheck.cbg-app.huawei.com.cn^
 ||connectivitycheck.platform.dbankcloud.com^
-! [WiFi连通性检测剔除] ||connectivitycheck.platform.hicloud.com^
 ||constid.dingxiang-inc.com^
 ||content-autofill.googleapis.com^
 ||content-understand-strategy.sm.cn^
@@ -5609,8 +5264,6 @@
 ||cpc-service-square.aiclk.com^
 ||cpc-service-square.iggrowth.cn^
 ||cpcn2.bensiea.com^
-||cpcn2_2nd.bensiea.com^
-||cpcn2_3rd.bensiea.com^
 ||cpdd.arvshbu.cc^
 ||cpdd.refidmt.cc^
 ||cpg31.cc^
@@ -5742,12 +5395,11 @@
 ||d4.dvoqmi.com^
 ||d4bk.cn^
 ||d60o7fh4h.cc^
-||d6294kcj^
 ||d6883.com^
 ||d7368772.u.fn03.vip^
 ||d7368772.u.kanejwo.com^
 ||d7a3fb6.com^
-||d7tif5m5alcud.cloudfront.net.^
+||d7tif5m5alcud.cloudfront.net^
 ||d80i5k.tdum.alibaba.com^
 ||d82bf228.cdnhwcajk17.com^
 ||d82w5y.top^
@@ -5921,7 +5573,6 @@
 ||dlaliyun27dis1.jgs7jq.com^
 ||dlaliyun27dis2.jgs7jq.com.w.kunlunpi.com^
 ||dlawxbxhd.izxenpahqmprcrzo.top^
-||dlcdn996^
 ||dlcsfj.yswpf.cn^
 ||dld030421.ftxjlb.com^
 ||dleggcc25.gxballen88.com^
@@ -5952,11 +5603,10 @@
 ||dmugc-cn.domobcdn.com^
 ||dmxm.7790.com^
 ||dnciy.rwzuspf.com^
-||dnda9dg2qc7yvx01.ojfxn.cnhgzs.uunat.com
+||dnda9dg2qc7yvx01.ojfxn.cnhgzs.uunat.com^
 ||dnl382.com^
 ||dns.jdbcdn.net^
 ||dns.m.sm.cn^
-! [WiFi连通性检测剔除] ||dns.msftncsi.com^
 ||dns.qiyipic.iqiyi.com^
 ||dns.qq.com^
 ||dns.wechat.com^
@@ -6049,7 +5699,7 @@
 ||drty45-qw3trs-dtuy53-bsd4g.bullrun.junnojin.net^
 ||drtyui3oiuy.tobxa.cn^
 ||drtyuioiuytr.zx.wzvai.cn^
-||drtyuiu23ytr.hjwku.comhgzs.uunat.com
+||drtyuiu23ytr.hjwku.comhgzs.uunat.com^
 ||ds.hjkj3.cn^
 ||ds.kaspersky.com^
 ||ds.sourl.cf^
@@ -6107,7 +5757,7 @@
 ||dwz.api.cf0w.com^
 ||dwz.cn^
 ||dx-static-s.iqiyi.com^
-||dx.I0086.cn^
+||dx.i0086.cn^
 ||dx5.cn^
 ||dxr.hrzwaq.store^
 ||dxr.onjesb.shop^
@@ -6180,11 +5830,8 @@
 ||ebu4.154.com^
 ||ebxx.k8.com^
 ||ec02bd86z.greycdn.net^
-!||ec3-core-lf.ecombdapi.com^ ! 2026-12-13 豆包电商放行冲突剔除
-!||ec3-core-lq.ecombdapi.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||ech2hq.top^
 ||ecir.143.cc^
-!||ecom5-normal-lf.ecombdapi.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||ecs-113-45-175-45.compute.hwclouds-dns.com^
 ||ecs.daikuan.360.cn^
 ||ectandroid.yxqiche.com^
@@ -6379,7 +6026,6 @@
 ||face.mobilem.360.cn^
 ||fafau03.top^
 ||fahvrbgk.n.ttge.ru^
-||fake-domain^
 ||fanghenet.com^
 ||fangjunj7788.kuaizhan.com^
 ||fanqiesdk.com^
@@ -6550,7 +6196,7 @@
 ||forum-api.996hezi.com^
 ||foxitreader.cn^
 ||fozihoza.cdnfree.org^
-||fp-it.fengkongcloud.comhgzs.uunat.com
+||fp-it.fengkongcloud.comhgzs.uunat.com^
 ||fp.fraudmetrix.cn^
 ||fp.hwwt8.com^
 ||fp.iqiyipic.com^
@@ -6586,7 +6232,7 @@
 ||fue0.011.com^
 ||fullstack.vip^
 ||fun.91wwll.com^
-||fund.xueqiu.comhgzs.uunat.com
+||fund.xueqiu.comhgzs.uunat.com^
 ||funimg.pddpic.com.a.bdydns.com^
 ||funnull01.vip^
 ||funnull33.com^
@@ -6647,7 +6293,7 @@
 ||g228544.cdn.56822017.com^
 ||g25e07b.cdn.38515875.com^
 ||g29c175.cdn.cdncdn666777.com^
-||g2a4ccb.cdn.68848616.com
+||g2a4ccb.cdn.68848616.com^
 ||g2c6beb.cdn.jkydns801.com^
 ||g2ee0fa.iupqx.com^
 ||g2r7gkfmdn.nmsaluw2404311.vip^
@@ -6732,7 +6378,6 @@
 ||gamestatic.iqiyi.com^
 ||gamestatic.kkmh.com^
 ||gan9hd-6jsh.p4bec6e.com^
-||gao1asdjws^
 ||gaode-jmacs.m.taobao.com^
 ||gaodun.com^
 ||gaodunwangxiao.com^
@@ -6748,7 +6393,7 @@
 ||gaut.8890.com^
 ||gb1cc0c.cdn.cdnjs8888.com^
 ||gb33aa7.cdn.wangcdn.com^
-||gb63755.cdn.11286381.com
+||gb63755.cdn.11286381.com^
 ||gbfek.dfcfw.com.eo.dnse1.com^
 ||gbfek.dfcfw.com^
 ||gbjluf.cn^
@@ -6887,7 +6532,6 @@
 ||googleads.g.doubleclick.ne^
 ||googleads.g.doubleclick.net^
 ||googletagmanager.com^
-||goonch||novel.pangolin-sdk-toutiao.com^
 ||gorgon.youdao.com^
 ||gosspublic.alicdn.com^
 ||goukaize.top^
@@ -6990,7 +6634,7 @@
 ||h.huabianyl.com^
 ||h.m.mpl.dutils.com^
 ||h.safe.360.cn^
-||h.valuesnews.com
+||h.valuesnews.com^
 ||h07.yytxqcy.com^
 ||h0wo.8890.com^
 ||h1a0.154.com^
@@ -7083,7 +6727,7 @@
 ||hancelawyers.com^
 ||hangzhouyongqi.com^
 ||haohaohao17.xyz^
-||haokawx.lot-ml.com
+||haokawx.lot-ml.com^
 ||haosf.com^
 ||haotl.com^
 ||haozuanji.com^
@@ -7340,7 +6984,6 @@
 ||hub5pr.hz.sandai.net^
 ||huichuan-mc.sm.cn^
 ||huichuan.sm.cn^
-||huilongkj^
 ||huixuanjiasu.com^
 ||huize.com^
 ||hunggg.life^
@@ -7539,7 +7182,7 @@
 ||image.yahoo10007.icu^
 ||image.yhw4.cn^
 ||image.zhgsjy.com^
-||image1.huabianyl.com
+||image1.huabianyl.com^
 ||image3.chelaile.net.cn^
 ||imageads.codoon.com^
 ||imagecloub.com^
@@ -7561,7 +7204,7 @@
 ||images1.jyimg.com^
 ||imagex-settings.volcimagex.net^
 ||imc.ugsdk.cn^
-||imeclient.openspeech.cnhgzs.uunat.com
+||imeclient.openspeech.cnhgzs.uunat.com^
 ||imeffkdword.openspeech.cn^
 ||imetkl.openspeech.cn^
 ||imff.aiyuhfd.com^
@@ -7690,8 +7333,8 @@
 ||ins620.com^
 ||insa-ets.m.taobao.com^
 ||insaws.qa5x7jnwcp.com^
-||inscname1.rae8438syt.com
-||inscname2.mn4v8fv3ta.com
+||inscname1.rae8438syt.com^
+||inscname2.mn4v8fv3ta.com^
 ||insjs.1vkx.cn^
 ||insjs.qfbyjin6y1e3.com^
 ||instv1236.com^
@@ -7962,7 +7605,6 @@
 ||js.tv.itc.cn^
 ||js.users.51.la^
 ||js2.xn--1ct366iukbz0j.cc^
-||js568f.
 ||js870584.cc^
 ||js8810202.jiwbubu233.com^
 ||js8810203.wihjeieike.com^
@@ -8252,7 +7894,6 @@
 ||kpnrkealyuoeylzyvizncbhbdhqfimou.actlube.net.w.kunlunaq.com^
 ||kpnrkealyuoeylzyvizncbhbdhqfimou.actlube.net^
 ||kpo812.fcy.mkw6w93uewqvvdd.com^
-||kps230^
 ||kpsyrz4q.n.cdnxcrpl.vip^
 ||kpwherexm3d.com^
 ||kq7.cn^
@@ -8458,7 +8099,7 @@
 ||leyuty76.com^
 ||leyuty77.com^
 ||lf-c-flwb.bytetos.com^
-||lf-fe.fqnovelstatic.com^nt
+||lf-fe.fqnovelstatic.com^
 ||lf-rc1.yhgfb-cn-static.com^
 ||lf-reward-video.bytedcdn.com^
 ||lf.1681731907.com^
@@ -8630,7 +8271,7 @@
 ||log.zuimeitianqi.com^
 ||log1.wanmei.com^
 ||log2.wanmei.com^
-||log3-normal-lq.toutiaoapi.com
+||log3-normal-lq.toutiaoapi.com^
 ||log3.4399data.com^
 ||log3.524399game.com^
 ||logan.sankuai.com^
@@ -8855,7 +8496,7 @@
 ||masdq.wfiubajdsnu.com^
 ||mashangpaidui.xyz^
 ||masky.biddingx.com^
-||max-k8s.adsys.qihucdn.cn
+||max-k8s.adsys.qihucdn.cn^
 ||max-l.mediav.com^
 ||max-r.mediav.com^
 ||max-y.mediav.com^
@@ -9386,8 +9027,7 @@
 ||nuperfect.net^
 ||nuxpj.com^
 ||nv00.cdn.bcebos.com^
-||nvnvnvdidi5566.
-||nvrme1368.comhgzs.uunat.com
+||nvrme1368.comhgzs.uunat.com^
 ||nvxea.cbriifw.com^
 ||nvxea.mipewft.com^
 ||nvxea.mokuylv.com^
@@ -9513,7 +9153,7 @@
 ||only-86266-117-177-192-139.nstool.321fenx.com^
 ||onlyv4.kspays.com^
 ||onlyv4.kuaishoupay.com^
-||onlyv4.kuaishoupay.comhgzs.uunat.com
+||onlyv4.kuaishoupay.comhgzs.uunat.com^
 ||onrt-newdev-stsdk.vivo.com.cn^
 ||onrt-stsdk.vivo.com.cn^
 ||oo.j867dfx.com^
@@ -9784,14 +9424,14 @@
 ||peoxiix-1osx.pilu5943zhenagy293.com^
 ||pevdwb.cn^
 ||pf5r.hikedj.com^
-||pf6sa5dc.xiaohongshu-mycdn.com
+||pf6sa5dc.xiaohongshu-mycdn.com^
 ||pff.org.ph^
 ||pfuu3.co^
 ||pg-chatn11.bjmantis.net^
 ||pg-chatn3.bjmantis.net^
 ||pg-chatn4.bjmantis.net^
 ||pg-chatn5.bjmantis.net^
-||pg-chatn7.bjmantis.net
+||pg-chatn7.bjmantis.net^
 ||pg-chatn8.bjmantis.net^
 ||pg-chatn9.bjmantis.net^
 ||pg-talk2.bjmantis.net^
@@ -9847,7 +9487,6 @@
 ||pinyin.voicecloud.cn^
 ||pinyinsearch.voicecloud.cn^
 ||pis-tel-pcdn.youku.com^
-!||pitaya.bytedance.com^ ! 2026-12-13 豆包电商放行冲突剔除
 ||pixiu-sdk.uc.cn^
 ||pj8931.com^
 ||pjkbv034cbdft6qwd.com^
@@ -9874,7 +9513,6 @@
 ||player.alicdn.com^
 ||playgift.api.mgtv.com^
 ||playlustofus.com^
-||please_set_project.please_set_endpoint.www.tendawifi.com^
 ||plistcpe.360os.com^
 ||plnc.8890.com^
 ||plsysgz.xyz^
@@ -9964,7 +9602,7 @@
 ||promotion-partner.kuaishou.com^
 ||promotion.hupu.com^
 ||protrafficinspector.com^
-||protrafficinspector.comhgzs.uunat.com
+||protrafficinspector.comhgzs.uunat.com^
 ||proxy-tf-all-ws.bilivideo.com^
 ||prt-newdev-stsdk.vivo.com.cn^
 ||przy.8269.net^
@@ -10100,7 +9738,7 @@
 ||qgphj.cn^
 ||qgqz.011.com^
 ||qgw.kugou.com^
-||qgwen640.comhgzs.uunat.com
+||qgwen640.comhgzs.uunat.com^
 ||qh-material.taobao.com^
 ||qh.mkqh168.com^
 ||qhj0u.com^
@@ -10295,7 +9933,7 @@
 ||r.99wanyou.com^
 ||r.kukuinfo.com^
 ||r.release.qq.com^
-||r.tt-I0086.com^
+||r.tt-i0086.com^
 ||r.yx-s.net^
 ||r0b.cn^
 ||r10.i.lencr.org^
@@ -10342,7 +9980,6 @@
 ||realpr.xyz^
 ||reao27.xyz^
 ||rec.z.qingting.fm^
-||recommend_list.baidu.com^
 ||redirector.gvt1.com^
 ||reg.expolifestyle.com^
 ||regapi.37.com^
@@ -10500,7 +10137,7 @@
 ||s.bdstatic.com^
 ||s.cdluyi.cn^
 ||s.cdn.ling-shi.com^
-||s.cmpay.com^eck.com^
+||s.cmpay.com^
 ||s.cuifulan.cn^
 ||s.fnwenjuan.cn^
 ||s.gzfeice.com^
@@ -10649,7 +10286,7 @@
 ||sdk.bbcfrbw.com^
 ||sdk.beizi.biz^
 ||sdk.defiminings.com^
-||sdk.e.aeb.fit
+||sdk.e.aeb.fit^
 ||sdk.e.qq.com^
 ||sdk.efpbnm.com^
 ||sdk.fpkhzns.cn^
@@ -10672,7 +10309,7 @@
 ||sdk.xinyougame.com.cn^
 ||sdk.youmeng020.com^
 ||sdk.z74d.cn^
-||sdk.zgbxxffww.com
+||sdk.zgbxxffww.com^
 ||sdk.zkappsart.com^
 ||sdk.zzqgydx.xyz^
 ||sdk1xyajs.data.kuiniuca.com^
@@ -10823,16 +10460,11 @@
 ||shpg7r4z.twcdn88.com^
 ||shtfkeji.cn^
 ||shturl.c^
-||shturl.cc/4^
-||shturl.cc/IEavUwS^
-||shturl.cc/J^
-||shturl.cc/e1E^
 ||shturl.cc^
 ||shtzq.shop^
 ||shu1.ycjfpt.com^
 ||shuimu.smzyedu.com^
 ||shuinn7.top^
-||shuixiands^
 ||shujul.cn^
 ||siiuerz4.com^
 ||sikelocci.com^
@@ -11114,7 +10746,6 @@
 ||sumatang.com^
 ||sunlands.com^
 ||sunrri.com^
-||sunyonga^
 ||suo.im^
 ||sup309.kuaizhan.com^
 ||sup6.cl.app^
@@ -11421,7 +11052,7 @@
 ||topdalao.lanzoui.com^
 ||tosv.byted.org^
 ||tougao.12371.cn^
-||toutiao.8techan.cn
+||toutiao.8techan.cn^
 ||toyota.com.cn^
 ||toytoy.xyz^
 ||tp.9377j.com^
@@ -11574,7 +11205,6 @@
 ||twxmvuz8.com^
 ||tx-ad.a.yximgs.com^
 ||tx-adaptive.pull.yximgs.com^
-||tx-adaptive^
 ||tx-rwk.pull.etoote.com^
 ||tx-tv-pic.yximgs.kstv.aisee.tv^
 ||tx.51ce.top^
@@ -11752,7 +11382,6 @@
 ||umlzk.xyz^
 ||ums526rdpr.gmufw.com^
 ||umso.niceloo.com^
-||undefined^
 ||unet.ucweb.com^
 ||ung73.top^
 ||unh.j9n1c8r6.work^
@@ -12084,7 +11713,6 @@
 ||volc-track-dsp.66mobi.com^
 ||volceapplog.com^
 ||volcgslb-mlt.com^
-||volcsiriusbd.com^
 ||volctracer.com^
 ||volctrack.com^
 ||votea.1-278-xz-zeaycrfx.cc^
@@ -12168,7 +11796,7 @@
 ||w1.kskwai.com^
 ||w11.9347ada.top^
 ||w1225.qingyun68.top^
-||w1I.cn^
+||w1i.cn^
 ||w1o8ie.j5n3w1c7.work^
 ||w2.gskwai.com^
 ||w2.kskwai.com^
@@ -12267,7 +11895,6 @@
 ||websocket.kh686.com^
 ||websocket.meilitiaodongxinxi.xyz^
 ||wecdfsza.3683ac5b.er.aliyun-esa.net^
-!||wechat.com^ ! 2026-12-13 裸整域护栏注释停用（子域规则保留）
 ||wedbccid.top^
 ||wedfrtgy6huj.9q7sjngda.cc^
 ||wedl.cl.app^
@@ -12591,7 +12218,7 @@
 ||xbnhjktbwggfvyok.lcjzgt.com^
 ||xbnhjktbwggfvyok.ybgjhb.com^
 ||xbstatic.shiyanmeiren.com^
-||xbvmffa640.viphgzs.uunat.com
+||xbvmffa640.viphgzs.uunat.com^
 ||xbvvp.cc^
 ||xbzb8.cc^
 ||xc111.xp2ngf8.com^
@@ -12603,7 +12230,6 @@
 ||xcdf2vbgty.zx.arcchiexpo.com^
 ||xcdn.rltdxt.com^
 ||xcdntp.vip^
-||xchcmmtn2z^
 ||xchina.biz^
 ||xck31.cn^
 ||xctianyuan.com^
@@ -12736,7 +12362,6 @@
 ||xpj.79085.vip^
 ||xpj079cc08868comxpjggtz.*.top^
 ||xpj079cc08868comxpjggtz.589779.top^
-||xpj079cc08868comxpjggtz^
 ||xpj7616.top^
 ||xpqxpk.vip^
 ||xq1n.yl.ag^
@@ -12750,7 +12375,7 @@
 ||xs.hmjhnkas.com^
 ||xs.lyjy9.cn^
 ||xsbdy.com^
-||xsertyuioiuyyt.zx.eywisg.comhgzs.uunat.com
+||xsertyuioiuyyt.zx.eywisg.comhgzs.uunat.com^
 ||xshy4729.cc^
 ||xslcn.cn^
 ||xsnbcdn.vip^
@@ -12864,8 +12489,6 @@
 ||ycne47.xyz^
 ||ycomesc.live^
 ||yd-hdjs.48997740.com^
-||yd11_13-site-02.cdn-ng.net^
-||yd11_13-site-02^
 ||yd18-site01.mac-cdn.net^
 ||yd3168.com^
 ||yd3169.com^
@@ -13362,7 +12985,7 @@
 ||zxuyj111-1.32b2yjhrzxe8.com^
 ||zxz.eeaabb.top^
 ||zy123a4b5abc-un.comfylink.com^
-||zy123a4b5abc-un.comfylink.comhgzs.uunat.com
+||zy123a4b5abc-un.comfylink.comhgzs.uunat.com^
 ||zy123a4b5abc.comfylink.com^
 ||zy1c.yide.com^
 ||zycmss.cn^
@@ -13385,17 +13008,12 @@
 ||zzztl.com^
 ||zzzu.ag8.com^
 ||zzzx1-862777969.ap-east-1.elb.amazonaws.com^
-! [Kuner DNS-Kuner 黑名单对比合并 2026-11-27] 来源 https://raw.githubusercontent.com/Kuner-mw/DNS-Kuner/main/FilterRules/blacklist.txt（109 条）
-! 只合了其中 46 条安全的具体 || 规则；排除 8 条与白名单冲突的（tpns.tencent.com、hicloud.com、fqnovel.com/byteimg.com/wxs.qq.com 子域）；31 条 *通配符* 规则未合（太宽泛，待她定）。
-! ==========================================================================
-||*ad*qm*
-||*ad*qumao*
-||*ad*vivo*
-||*ad*wtzw*
+||*ad*qumao*^
+||*ad*vivo*^
+||*ad*wtzw*^
 ||*aio.ecombdimg.com^
-||*drcn*dbankcdn*
+||*drcn*dbankcdn*^
 ||*item.ecombdimg.com^
-||*ks.qm*.com^
 ||*mob.com^
 ||*reading*fqnovel*.com^
 ||*tanx.com^
@@ -13413,7 +13031,7 @@
 ||fengkongcloud.com^
 ||lanpye.cn^
 ||mkt.wtzw.com^
-||mobads*baidu.com
+||mobads*baidu.com^
 ||pull.etoote.com^
 ||quic.xsj.qq.com^
 ||qzs.gdtimg.com^
@@ -13427,12 +13045,6 @@
 ||viayoo.com^
 ||webcast5-open-lf.douyin.com^
 ||wscdns.com^
-
-! ==========================================================================
-! [anti-AD 合并 2026-12-03] 通用广告/追踪域名（自 anti-AD 全量去重合并）
-! 来源: https://anti-ad.net/domains.txt（VER 20261202231204）
-! 说明: 新增 107486 条（已去重：626 条已在黑名单、49 条在白名单里不加）
-! ==========================================================================
 ||0.myikas.com^
 ||0.net.easyjet.com^
 ||0.r.msn.com^
@@ -120554,49 +120166,29 @@
 ||zzyanhushi.com^
 ||zzybrnbumgxif.space^
 ||zzzmxvoxooaat.site^
-
-! ==========================================================================
-! [Kuner 通配符 2026-12-03] 拦截通配符（自 Kuner-mw/DNS-Kuner FilterRules/blacklist.txt）
-! 来源: https://raw.githubusercontent.com/Kuner-mw/DNS-Kuner/main/FilterRules/blacklist.txt
-! 说明: 新增 37 条（另 25 条已在黑名单里，不重复加）。带 * 的行模块 1.0.13 起生效，
-! 之前只在 AGH 里生效；裸 *xxx* 是子串匹配，||*域名^ 是子域通配。
-! ==========================================================================
-! 2026-12-04 删 *toutiao*：这条拦了整个今日头条 App（api.toutiao.com、toutiaoimg.com 等全含 toutiao），已在合并脚本里排除，不会再加回。
-*gdt*qq*
-*sdk*e*qq*
-*ams*myqcloud*
-*bug*qq*
-*umeng*
-*sdk*toutiao*
-*pglstatp*toutiao*
-*vcs*zijieapi*com*
-*ctobsnssdk*
-*log*snssdk*
-*apmplus*volces*
-*byte008*
-*snssdk*
-*mssdk*
+||*gdt*qq*^
+||*sdk*e*qq*^
+||*ams*myqcloud*^
+||*bug*qq*^
+||*umeng*^
+||*sdk*toutiao*^
+||*pglstatp*toutiao*^
+||*vcs*zijieapi*com*^
+||*ctobsnssdk*^
+||*log*snssdk*^
+||*apmplus*volces*^
+||*byte008*^
+||*mssdk*^
 ||*applog.fqnovel.com^
-! fix54r7 2026-12-12: 以下四条子串通配与裸整域同害（*kuaishou*/*kwai*
-! 命中全部快手主机），注释停用，勿恢复；*ks-cdn* 是 CDN 追踪，保留。
-!*gifshow.com*
-!*open*kuaishou*
-!*kwai*
-!*kuaishou*
-t7z.cupid.iqiyi*
-*telecome.cn*
-*anythinktech*
-*metricslinks.com*
-*statisticslinks*
-*beizi*
-*ecombdapi*
-*shuzilm*
-*yumao.puata*
-
-! ==========================================================================
-! [上游合并 2026-12-03] 海哥 hg1：新增 219 条纯域名 + 0 条通配符
-! 来源: https://raw.githubusercontent.com/2771936993/HG/main/hg1.txt
-! ==========================================================================
+||t7z.cupid.iqiyi*^
+||*telecome.cn*^
+||*anythinktech*^
+||*metricslinks.com*^
+||*statisticslinks*^
+||*beizi*^
+||*ecombdapi*^
+||*shuzilm*^
+||*yumao.puata*^
 ||09j1b18644a795r1g9.a1.agilecdn.cc^
 ||0a181c20.99623188.com^
 ||111231-261201.hfftdg.com^
@@ -120813,11 +120405,6 @@ t7z.cupid.iqiyi*
 ||ylwlasflslalsd32.cehmr.com^
 ||ytsource-api.jdkoucdn.com^
 ||yu5515.r415xwt.com^
-
-! ==========================================================================
-! [上游合并 2026-12-04] banad DNS 规则：新增 3923 条纯域名 + 23 条通配符
-! 来源: https://raw.githubusercontent.com/damengzhu/banad/main/dnslist.txt
-! ==========================================================================
 ||000123456789.online^
 ||000123456789.site^
 ||00xvppy.cn^
@@ -124722,43 +124309,33 @@ t7z.cupid.iqiyi*
 ||zzxedr.xyz^
 ||zzxlhwyp.com^
 ||zzycj.com^
-163487*.qmgmw.com
-at*.doubanio.com
-bjkedv*.xyz
-gtlpa*.com
-js.*2023*.live
-js.*2023*.xyz
-opnked*.xyz
-p26.gejulm*.com
-sd.yhzzzs*.com
-thezbpe5*.xyz
-tupian888.*.bcebos.com
-www.xxmh*.com
-yhsfsdv*.com
-zabdybod*.club
-zahrvfbd*.xyz
-zaqlovh*.xyz
-zazgbqg*.xyz
-zazgiyoh*.world
-zazgiyoh*.xyz
-zbc6hy*.live
-zbc6hye*.xyz
-zcchyr*.xyz
-zcchyw*.xyz
-
-! ==========================================================================
-! [上游合并 2026-12-05] 海哥 hg1：新增 4 条纯域名 + 0 条通配符
-! 来源: https://raw.githubusercontent.com/2771936993/HG/main/hg1.txt
-! ==========================================================================
+||163487*.qmgmw.com^
+||at*.doubanio.com^
+||bjkedv*.xyz^
+||gtlpa*.com^
+||js.*2023*.live^
+||js.*2023*.xyz^
+||opnked*.xyz^
+||p26.gejulm*.com^
+||sd.yhzzzs*.com^
+||thezbpe5*.xyz^
+||tupian888.*.bcebos.com^
+||www.xxmh*.com^
+||yhsfsdv*.com^
+||zabdybod*.club^
+||zahrvfbd*.xyz^
+||zaqlovh*.xyz^
+||zazgbqg*.xyz^
+||zazgiyoh*.world^
+||zazgiyoh*.xyz^
+||zbc6hy*.live^
+||zbc6hye*.xyz^
+||zcchyr*.xyz^
+||zcchyw*.xyz^
 ||pymq8uew.nxudxjlgxep.love2077.com^
 ||sm70.cc^
 ||tw35.cc^
 ||xt36w8zsoivz5.love2077.com^
-
-! ==========================================================================
-! [上游合并 2026-12-05] anti-AD：新增 753 条纯域名 + 0 条通配符
-! 来源: https://anti-ad.net/domains.txt
-! ==========================================================================
 ||084462b47a.com^
 ||22lp1.784bcct.life^
 ||45myi5mxf.com^
@@ -125509,106 +125086,15 @@ zcchyw*.xyz
 ||zvuetusqlgzzu.site^
 ||zwyozjasthhy.in^
 ||zzhtrzbnwgqjj.website^
-
-! ==========================================================================
-! [DoH/DoT 端点拦截 2026-12-06，1.3.0 §8] 域名过滤只看得见明文 DNS（53 端口），
-! 系统私有 DNS（DoT 853）与 App 内 DoH 会绕开 53 解析广告域名。把公共 DoH/DoT
-! 端点本身拦掉，App 只能回落到系统 DNS（走模块/AGH 过滤）。取舍：依赖这些端点
-! 出网的 App 会无法联网，如遇此类情况，从 whitelist 放行对应端点域名。
-! 注：doh.pub 与 mozilla.cloudflare-dns.com 早已随 anti-AD 在库里，不重复加；
-! dns.alidns.com / doh.pub 在 abclq 合并时曾排除（怕坏解析），这里是 1.3.0
-! 主动拦截决定，覆盖那次排除。
-! ==========================================================================
 ||dns.google^
 ||dns.google.com^
 ||cloudflare-dns.com^
 ||dns.alidns.com^
-
-! ==========================================================================
-! [上游合并 2026-12-07] 海哥 hg1：新增 3 条纯域名 + 0 条通配符
-! 来源: https://raw.githubusercontent.com/2771936993/HG/main/hg1.txt
-! ==========================================================================
 ||289141g6k9ev87751f.a1.agilecdn.cc^
 ||2sm5n37w3l.moxfyzi.net^
 ||d2afuqotffwf2u.cloudfront.net^
-||101.201.224.23^
-||103.24.205.161^
-||103.24.205.162^
-||103.24.205.163^
-||103.24.205.164^
-||103.24.205.165^
-||103.24.205.225^
-||103.24.205.226^
-||103.24.205.227^
-||103.24.205.228^
-||103.24.205.229^
-||112.19.11.230^
-||154.19.200.246^
-||154.19.201.138^
-||154.38.121.51^
-||19r.net^
-||206.119.105.12^
-||36.156.184.95^
-||5b1be7c1.68848616.com^
-||5zdw5d.yiqichuanbo.comhgzs.uunat.com^
-||6299.app^
-||6wcu4ytf.xiaohongshu-mycdn.com^
-||81y36.com^
-||9pg.app^
-||abvg78uero.coalmo.com.cdngtm.com^
-||appcache.kkmh.com^
-||beacon-ad.ztgame.comhgzs.uunat.com^
-||bg08.cc^
-||bll5.com^
-||bxv8gqik.slt.sched.tdnsv8.com^
-||byteshieldcdn.com^
 ||c.3.cn^$important
-||c3dc62c5.11286381.com^
-||c5i.cn^
-||d7tif5m5alcud.cloudfront.net^
-||dnda9dg2qc7yvx01.ojfxn.cnhgzs.uunat.com^
-||drtyuiu23ytr.hjwku.comhgzs.uunat.com^
-||dx.i0086.cn^
-||fp-it.fengkongcloud.comhgzs.uunat.com^
-||fund.xueqiu.comhgzs.uunat.com^
-||g2a4ccb.cdn.68848616.com^
-||gb63755.cdn.11286381.com^
-||gbabxw.vip^
 ||gif.thegalaxy01.com^$important
-||h.valuesnews.com^
-||h69.cc^
-||haokawx.lot-ml.com^
-||hg321.cc^
-||i9z.cn^
-||image1.huabianyl.com^
-||imeclient.openspeech.cnhgzs.uunat.com^
-||imty.us^
-||inscname1.rae8438syt.com^
-||inscname2.mn4v8fv3ta.com^
-||jk98.cc^
-||log3-normal-lq.toutiaoapi.com^
-||max-k8s.adsys.qihucdn.cn^
-||nvrme1368.comhgzs.uunat.com^
-||onlyv4.kuaishoupay.comhgzs.uunat.com^
-||pf6sa5dc.xiaohongshu-mycdn.com^
-||protrafficinspector.comhgzs.uunat.com^
-||qgwen640.comhgzs.uunat.com^
-||r.tt-i0086.com^
-||s.cmpay.com^
-||sdk.e.aeb.fit^
-||sdk.zgbxxffww.com^
-||toutiao.8techan.cn^
-||vrqvn.app^
-||w1i.cn^
-||xbvmffa640.viphgzs.uunat.com^
-||xsertyuioiuyyt.zx.eywisg.comhgzs.uunat.com^
-||zy123a4b5abc-un.comfylink.comhgzs.uunat.com^
-
-! ==========================================================================
-! [上游合并 2026-12-12] oisd small：新增 22578 条纯域名
-! 来源: https://small.oisd.nl/domainswild（Version: 202612121207）
-! 口径: 后缀覆盖去重；白名单/safety 优先剔除；裸整域护栏；example.com 保护
-! ==========================================================================
 ||0-02.net^
 ||006cdb072c.57b7c28578.com^
 ||00ef400e98.3a1ebd5d26.com^
@@ -148187,11 +147673,6 @@ zcchyw*.xyz
 ||zzoxvowhwepzw.website^
 ||zzux.com^
 ||zzyqkeniw.com^
-
-! ==========================================================================
-! [上游合并 2026-12-12] 海哥 hg1：新增 12 条纯域名 + 0 条通配符
-! 来源: https://raw.githubusercontent.com/2771936993/HG/main/hg1.txt
-! ==========================================================================
 ||127t8y9uhi.us4yfshwvacd.com^
 ||1sx9vmuero.coalmo.com^
 ||1sx9vmuero.coalmo.com.cdngtm.com^
@@ -148204,11 +147685,6 @@ zcchyw*.xyz
 ||www.0dfu8e.vip^
 ||www.pbcdzqa1400.vip^
 ||xydtx1400.com^
-
-! ==========================================================================
-! [上游合并 2026-12-12] anti-AD：新增 854 条纯域名 + 0 条通配符
-! 来源: https://anti-ad.net/domains.txt
-! ==========================================================================
 ||150.co.il^
 ||2glossy.com^
 ||4strokemedia.com^
@@ -149060,11 +148536,6 @@ zcchyw*.xyz
 ||zythiaastond.com^
 ||zzmopqqpmyxzf.site^
 ||zzowoujhqekad.space^
-
-! ==========================================================================
-! [上游合并 2026-12-12] oisd small：新增 919 条纯域名 + 0 条通配符
-! 来源: https://small.oisd.nl/domainswild
-! ==========================================================================
 ||000c34b44b.1c3139f0ca.com^
 ||000webhostapp.com^
 ||1f2e7.v.fwmrm.net^
@@ -149972,11 +149443,6 @@ zcchyw*.xyz
 ||yughvwkdapzwy.site^
 ||zaptjvqnuewca.site^
 ||zingyxi.cfd^
-
-! ==========================================================================
-! [上游合并 2026-12-15] anti-AD：新增 550 条纯域名 + 0 条通配符
-! 来源: https://anti-ad.net/domains.txt
-! ==========================================================================
 ||3-vth7ovy61jx3rw81.izumisv1.cc^
 ||36756d7079.com^
 ||37311d8f46.com^
@@ -150527,11 +149993,6 @@ zcchyw*.xyz
 ||zsculbpciwwvd.space^
 ||ztdejvwylxmmu.space^
 ||zvtcwrxihoqaj.space^
-
-! ==========================================================================
-! [上游合并 2026-12-15] oisd small：新增 3932 条纯域名 + 0 条通配符
-! 来源: https://small.oisd.nl/domainswild
-! ==========================================================================
 ||06t61ogyqt.com^
 ||139eim44b769pttyf48f.cfd^
 ||18624e1f4c.com^
@@ -154464,14 +153925,148 @@ zcchyw*.xyz
 ||zt695womljuvuzthzn5qtbqvu3gt.cfd^
 ||zvomrjcwrwzut.site^
 ||zzz.zybee.ai^
-
-! ==========================================================================
-! [上游合并 2026-12-15] 秋风广告规则：新增 2 条纯域名 + 4 条通配符
-! 来源: https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt
-! ==========================================================================
 ||a0.app.xiaomi.com^
 ||c.evidon.com^
-*-ad.sm.cn*
-*-ad.video.yximgs.com*
-*-ad.wtzw.com*
-*-be-pack-sign.pglstatp-toutiao.com*
+||*-ad.sm.cn*^
+||*-ad.video.yximgs.com*^
+||*-ad.wtzw.com*^
+||*-be-pack-sign.pglstatp-toutiao.com*^
+||abrahamairwayscurried.cyou^
+||ahfwpapuwfaf.in^
+||alignedflexura.rest^
+||aquaticcrane.com^
+||arctiashorts.cyou^
+||arpfexlldwxpm.site^
+||asqikabbpepsu.space^
+||autothrills.com^
+||becardkon.rest^
+||bkyzscpwkzncx.space^
+||bmffwxsdolcnw.online^
+||bngqpuyujzpzb.site^
+||bnxmbfmkxylti.space^
+||brusdpxdtoxdx.space^
+||btlohckkeiq.com^
+||bvucmtgroclku.online^
+||chkrxtlqqcwex.site^
+||corneasullens.cfd^
+||cqvhnypbtyheb.space^
+||csvntdelgotbk.site^
+||cutsvhoszlb.com^
+||daqkywmhdjjmm.website^
+||ddjolbhkowzcr.online^
+||dmjtmriaolbrd.online^
+||dqxvxkxioqrvx.space^
+||dwrrqhunnrdka.website^
+||eezqtxlirtoln.site^
+||ejkmowodsmohn.online^
+||eqtaiywupampk.site^
+||euuuqcpwmsjej.online^
+||evkragzvymjry.online^
+||evlwosvmpxjnl.space^
+||evrydlsytvlje.website^
+||fcagjdefttxkz.website^
+||fslibwmrpzbez.website^
+||fynzfggljandi.site^
+||fzvypudkculzc.site^
+||gccmpeucdsrrh.website^
+||ggkfpknaqbgsh.website^
+||gharfubaqmza.in^
+||gsratilpewvcl.site^
+||gvlxlnncgusni.site^
+||hadhokxspmiga.online^
+||hbqnqjgwxaist.space^
+||hjbbwwshampcr.online^
+||hubkbjlyzdtmw.site^
+||hxkyaznulgbyd.website^
+||hxmmhoxhnhqrw.online^
+||ioefusyvpeavo.space^
+||irpzydjndbqkn.website^
+||jlysgnjfevphn.space^
+||joihlmpcyoqnl.site^
+||joojrvuoybiyl.com^
+||kahzlsujylqiqe.com^
+||kbhssowtajqru.space^
+||kdaogmjjoqrwx.website^
+||knixlyhtqfroz.site^
+||laepdwlxpbmmd.website^
+||learnedpilus.click^
+||leewqvslsrrcb.website^
+||lhcrrmtttnyp.com^
+||lhfclpqayeoul.online^
+||lvscpsmrt.com^
+||lwpyptqrdgxdr.space^
+||mbmvpopotfbvq.site^
+||mirrorspearten.rest^
+||mkqecvitrohbh.online^
+||mpyvkiblqgivx.online^
+||muthinwoven.rest^
+||mzpmhtzfys.com^
+||nikkojoukedbecurse.cfd^
+||nnvnahyfjlbwt.website^
+||ntcudgpxvvffq.website^
+||nwftqujyonylf.site^
+||nzzfyleqhrrby.website^
+||ofsibrhrorknd.website^
+||ojvoqcmi.in^
+||ozmhnuixcnqzw.site^
+||pdzohbgxhtqbw.online^
+||pesvmefxwotlg.space^
+||picgdqoycmdth.online^
+||pkfwljpzktpwu.space^
+||promo.psvgamestudio.com^
+||pzxgsxgucrjuo.site^
+||qdmufdbntypyj.online^
+||qiugnjphygaho.online^
+||qncyhluuaoorh.website^
+||quatcsctonjrz.website^
+||qwwamqzmpedqa.space^
+||raywclwwtxqws.site^
+||rnobgcmopfsfw.online^
+||rusotzdbhccqe.website^
+||rwspxgughoejf.space^
+||sachetsfolial.cfd^
+||scosxdbbwvujd.online^
+||sehvayfhmjiph.website^
+||shticksnorse.cfd^
+||songvcjmojzmv.online^
+||spmjgemkboeki.online^
+||spxnhtdppihhc.website^
+||sryjyqrxyuygt.space^
+||tconqzigfcxxz.website^
+||tiwodxtidkk.in^
+||trjhdeildosxc.online^
+||trousermesskit.rest^
+||tunjsqymcqrlx.online^
+||twpmgiqiqrouy.online^
+||ucvcgvpiowbn.com^
+||umytkgwgilwjg.website^
+||unegcphxspcrx.site^
+||unitalshoya.com^
+||uukbtimmfcjtj.website^
+||uvyuouetnpnyq.site^
+||uyjnwzflrktiy.website^
+||vbxempsqpkinx.online^
+||vlxnksaccdhmv.site^
+||voagjemnizoec.space^
+||vtfsjeriirwhw.space^
+||vtobaevtvdqvp.website^
+||vzkwtpvnvwegs.online^
+||wagpldfjpvamm.online^
+||wbqdrptctehdc.site^
+||wftajdewwdcfe.website^
+||wklgxoxcpuwbh.site^
+||wpmexvppmtppo.online^
+||wyaapmkezupxm.site^
+||xcocwoxekdpgv.website^
+||xnzasfijpguvq.online^
+||xpvayiryhjrqk.site^
+||xwmmvhvgxgmss.com^
+||xyynsnbelmzzq.site^
+||xzyhmezgytfsp.com^
+||y6vss1aa.xyz^
+||ydjmnkbzpgomt.site^
+||yinsgyppo.rest^
+||yrkchckrimnwe.site^
+||zoewanoedplio.online^
+||zrbcnamaiaaxq.site^
+||zxmivqazwtbxr.online^

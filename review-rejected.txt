@@ -1,0 +1,47 @@
+# review-rejected: 审查面板 https://rules.1006.ccwu.cc/review 驳回的规则
+# 同步: python3 ~/workspace/scripts/review-cloud-rules.py --sync-rejected
+# 合并脚本读此文件自动剔除, 不再加回。2026-12-15 按预审执行: 驳回44条。
+||*normal.fqnovel.com^
+||api.gdhczc.com^
+||*.pddpic.com^
+||*-luckycat.byteimg.com^
+||*-pitaya-tos.pstatp.com^
+||*lf.fqnovel.com^
+||*misc.fqnovel.com^
+||*novel.byteimg.com^
+||p*.douyinpic.com^
+||*.ecombdimg.com^
+||*gslb.qianxun.com^
+||*pull.yximgs.com^
+||*shifen.com^
+||miniapi.ksapisrv.com
+||mon11-misc-hl.fqnovel.com^$important
+||mon11-misc-lf.fqnovel.com^$important
+||mon3-misc-lf.fqnovel.com^$important
+||1lan.tv^
+||3.cn^
+||a.market.xiaomi.com^
+||bdxiguaimg.com^
+||bootcdn.net^
+||bootcss.com^
+||bytegoofy.com^
+||developer.xiaomi.com^
+||flaticon.com^
+||gskwai.com^
+||kskwai.com^
+||pingan.com^
+||staticfile.org^
+||unpkg.com^
+*bytedns*
+*ks-cdn*
+*kuaishou*
+*kwai*
+*zijieapi*
+||dun.163*
+||uu.163*
+||grocery-channel-api.meituan.com^
+||minigame*-normal-lf.zijieapi.com^
+||*video.fqnovelvod.com^
+*bytedance*
+*gifshow.com*
+*open*kuaishou*

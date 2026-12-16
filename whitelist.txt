@@ -640,3 +640,4 @@
 @@||connectivitycheck.platform.hicloud.com^
 @@||conn1.oppomobile.com^
 @@||connectivitycheck.coloros.com^
+@@||static-res.qq.com^

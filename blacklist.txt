@@ -12,7 +12,6 @@
 ||rtlog.snssdk.com^
 ||mon.zijieapi.com^
 ||thanos.zijieapi.com^
-||tnc3-aliec2.zijieapi.com^
 ||apmplus.volces.com^
 ||apps.bytesfield.com^
 ||apps.bytesfield-b.com^
@@ -81,8 +80,6 @@
 ||v6-novelapp.ixigua.com^
 ||novelapp.ixigua.com^
 ||default.ixigua.com^
-||tnc3-alisc1.snssdk.com^
-||tnc3-aliec2.snssdk.com^
 ||security-lq.snssdk.com^
 ||v6-reading-ad.qznovelvod.com^
 ||v26-reading-ad.qznovelvod.com^
@@ -93,7 +90,6 @@
 ||lf3-mgsdk-sign.dailygn.com^
 ||lf26-mgsdk-sign.dailygn.com^
 ||*-mgsdk-sign.dailygn.com^
-||gms-api.bytedance.com^
 ||img.gamecenter.qq.com^
 ||de.ad.gameley.com^
 ||pangolin-dsp-toutiao.com^
@@ -186,8 +182,6 @@
 ||minigame3-normal-lq.zijieapi.com^
 ||minigame5-normal-hl.zijieapi.com^
 ||minigame5-normal-lq.zijieapi.com^
-||tnc0-aliec2.zijieapi.com^
-||tnc0-alisc1.zijieapi.com^
 ||log3-applog-lf.fqnovel.com^$important
 ||log5-applog-hl.fqnovel.com^$important
 ||log5-applog-lf.fqnovel.com^$important
@@ -206,7 +200,6 @@
 ||comfylink.com^
 ||jomoxc.com^
 ||l2-toutiao-quic-ipv6-ml.gslb.ksyuncdn.com^
-||ndcpp.com^
 ||pangle.io^
 ||praisewindow.ugsdk.cn^
 ||qrstuvwxyzab.com^
@@ -509,7 +502,6 @@
 ||public1.alidns.com^
 ||*-99wanyou-com-idvkrgg.qiniudns.com^
 ||*-default.ixigua.com^
-||*-hl.toutiaoapi.com^
 ||*-jor0b302fdhgwnccw8g.com^
 ||*-jor657bolf.com^
 ||*-ni57dn7z.c.2mdn-cn.net^
@@ -614,7 +606,6 @@
 ||*lkie16161lneonhdhdcc.com^
 ||00.y6666465.vip^
 ||00.y7124965.vip^
-||000*.com^
 ||00028hg.com^
 ||000aaap2023.com^
 ||000bbbb.com^
@@ -1302,7 +1293,6 @@
 ||169.gg^
 ||16905456840005925mcc.sbeaje.com^
 ||16974.508913.top^
-||16h*.com^
 ||16h412857.cc^
 ||16h42.cc^
 ||16h82.com^
@@ -4017,7 +4007,6 @@
 ||analytics.*^
 ||anbo06.com^
 ||anbq.720lu.com^
-||android.bugly.qq.com^
 ||android.dfssdf43534.xyz^
 ||animal-graylog.happyelements.cn^
 ||anp5.720lu.com^
@@ -4205,7 +4194,6 @@
 ||api1297351657641321645.federal.cn.com^
 ||api129756497983113874651.mios.cn.com^
 ||api1297653216498746312.wangdk.site^
-||api12976546579843116546.*^
 ||api12976546579843116546.jewelry.cn.com^
 ||api2.dealmoon.cn^
 ||api2.gdapi2.com^
@@ -4524,7 +4512,6 @@
 ||backend.mt666.cc^
 ||badjs.weixinbridge.com^
 ||bahm.143.cc^
-||baichuan-sdk.alicdn.com^
 ||baichuan-sdk.taobao.com^
 ||baidu-mipdx.cn.miaozhen.com^
 ||baidu.rbbjan.com^
@@ -6863,7 +6850,6 @@
 ||hk3jn4.top^
 ||hk48s.vqwjucmfdsqznfn.in^
 ||hk8p.top^
-||hk932.cdn.*^
 ||hk932.cdn^
 ||hkfile.gewuzhixiang.com^
 ||hkg-pre.edge-cluster-hk-pre.com^
@@ -8114,7 +8100,6 @@
 ||lf3-luckycat.byteug.com^
 ||lf3-orange.byteorge.com^
 ||lf3-sf-be-pack-sign.pglstatp-toutiao.com^
-||lf3-vccdn.ndcpp.com^
 ||lf6-app-pkg-sign.bytesmanager.com^
 ||lf6-cdn-tos.bytegeckoext.com^
 ||lf6-orange.byteorge.com^
@@ -8137,7 +8122,6 @@
 ||lieyunwang.com^
 ||life-service-open.scsjsd.com^
 ||life-service-open.zijieapi.com^
-||life.douyin.com^
 ||life.scsjsd.com^
 ||light-client-log.pro.wangdahn.com^
 ||lightstep.kaizen.nvidia.com^
@@ -10287,7 +10271,6 @@
 ||sdk.beizi.biz^
 ||sdk.defiminings.com^
 ||sdk.e.aeb.fit^
-||sdk.e.qq.com^
 ||sdk.efpbnm.com^
 ||sdk.fpkhzns.cn^
 ||sdk.gbbeghn.cn^
@@ -10337,7 +10320,6 @@
 ||se3.360simg.com^
 ||se80.cc^
 ||sealaly.net^
-||search5-search-lq.toutiaoapi.com^
 ||searchlog.html5.qq.com^
 ||searchrecommend.kugou.com^
 ||security-hl.snssdk.com^
@@ -11027,10 +11009,6 @@
 ||tmxs.143.cc^
 ||tmxurd25.hmert.top^
 ||tmzs.81788dh.com^
-||tnc*-aliec*.zijieapi.com^
-||tnc11-bjlgy.zijieapi.com^
-||tnc3-aliec2.toutiaoapi.com^
-||tnc3-bjlgy.snssdk.com^
 ||tnhjwrs.com^
 ||tnhkwrs.com^
 ||tnqoqnh.icu^
@@ -11375,8 +11353,6 @@
 ||ulog.gifshow.com^
 ||ulogs.umengcloud.com^
 ||ulogs1.gifshow.com^
-||umengacs.m.taobao.com^
-||umengjmacs.m.taobao.com^
 ||umini.shujupie.com.gds.alibabadns.com^
 ||umini.shujupie.com^
 ||umlzk.xyz^
@@ -11520,7 +11496,6 @@
 ||v1.keepcdn.com^
 ||v10.kwaicdn.com^
 ||v11.xsj.wasu.tv^
-||v16-img.djvod.ndcimgs.com^
 ||v1dadjkw.adlmnutt729.com.bplslb.com^
 ||v1ozp0w0.top^
 ||v1uf.cn^
@@ -13011,10 +12986,7 @@
 ||*ad*qumao*^
 ||*ad*vivo*^
 ||*ad*wtzw*^
-||*aio.ecombdimg.com^
 ||*drcn*dbankcdn*^
-||*item.ecombdimg.com^
-||*mob.com^
 ||*reading*fqnovel*.com^
 ||*tanx.com^
 ||*vod*wtzw.com^
@@ -103656,11 +103628,7 @@
 ||tmzkbuxhskrpg.site^
 ||tmzolnqjbccfg.site^
 ||tnative.ru^
-||tnc0-bjlgy.zijieapi.com^
 ||tnc3-aliec1.toutiaoapi.com^
-||tnc3-aliec1.zijieapi.com^
-||tnc3-alisc1.toutiaoapi.com^
-||tnc3-bjlgy.toutiaoapi.com^
 ||tncid.app^
 ||tncpzu.marelbo.com^
 ||tnctrx.com^
@@ -120169,15 +120137,10 @@
 ||*gdt*qq*^
 ||*sdk*e*qq*^
 ||*ams*myqcloud*^
-||*bug*qq*^
-||*umeng*^
 ||*sdk*toutiao*^
 ||*pglstatp*toutiao*^
-||*vcs*zijieapi*com*^
-||*ctobsnssdk*^
 ||*log*snssdk*^
 ||*apmplus*volces*^
-||*byte008*^
 ||*mssdk*^
 ||*applog.fqnovel.com^
 ||t7z.cupid.iqiyi*^
@@ -120185,8 +120148,6 @@
 ||*anythinktech*^
 ||*metricslinks.com*^
 ||*statisticslinks*^
-||*beizi*^
-||*ecombdapi*^
 ||*shuzilm*^
 ||*yumao.puata*^
 ||09j1b18644a795r1g9.a1.agilecdn.cc^
@@ -149390,8 +149351,6 @@
 ||tesvxehmqqqcl.space^
 ||tfpodf.ars.appsflyersdk.com^
 ||tgdnyxtzrxihk.site^
-||tnc16-alisg.isnssdk.com^
-||tnc16-useast1a.isnssdk.com^
 ||tnxramxhexnwr.space^
 ||tobsnssdk.com^
 ||top.hsdn.org^

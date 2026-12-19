@@ -75,7 +75,7 @@
 @@||ns.vivo.com^
 @@||ns.oplus.com^
 @@||api-push.meizu.com^
-@@||hicloud.com^
+@@||grs.hicloud.com^
 @@||cdn.jsdelivr.net^
 @@||elemecdn.com^$important
 @@||h5.ele.me^$important

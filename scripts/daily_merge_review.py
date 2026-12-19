@@ -130,6 +130,9 @@ systems tech today top tv video vip wang website wiki work world xin xyz zone"""
 # 原 whitelist 里的护栏裸域 (模块从不生效, 规范化后不再输出); 合并过滤仍按
 # 旧口径把它们当放行父域, 免得规范化后上游拦截子域突然涌入。
 LEGACY_ALLOW_BARE = {"byteimg.com", "baidu.com", "gov.cn", "jd.com", "yangkeduo.com"}
+# 2026-12-19 Nora 选2: hicloud 整域白名单收窄为 grs 业务子域, 华为日志/指标
+# 5 条入黑名单; 上游放行侧再报 hicloud.com 整域不加回, 防收窄被每日合并冲掉。
+ALLOW_EXCLUDE = {"hicloud.com"}
 
 def _valid_wild_module(d):
     if not d or len(d) > 253 or re.search(r"[^a-z0-9.*-]", d):
@@ -173,7 +176,7 @@ def _glob_match(pat, dom):
 
 def _wild_equiv_protected(pat):
     return any(_glob_match(pat, d) and _glob_match(pat, "x." + d)
-               for d in PROTECTED_BARE)
+               for d in PROTECTED_BARE | ALLOW_EXCLUDE)
 
 def module_rule(line, kind):
     """一行 -> (去重键, 规范行) 或 None; 口径同模块 parse-rules。"""
@@ -550,7 +553,8 @@ def main():
             # 放行侧同样按模块口径过滤, 否则规范化删掉的护栏裸域/
             # 无效通配每天被上游重新加回。
             kept = [d for d in new_plain
-                    if d not in PROTECTED_BARE and d not in SHARED_SUFFIX]
+                    if d not in PROTECTED_BARE and d not in SHARED_SUFFIX
+                    and d not in ALLOW_EXCLUDE]
             fp += len(new_plain) - len(kept)
             new_plain = kept
             kept_w = [w for w in new_wild

@@ -155558,3 +155558,8 @@
 ||zuvadtogdlaj.in^
 ||zxhhijvqkzlin.website^
 ||zzepzoimsdjgc.online^
+||logservice.hicloud.com^
+||logservice1.hicloud.com^
+||logbak.hicloud.com^
+||metrics.data.hicloud.com^
+||metrics2.data.hicloud.com^

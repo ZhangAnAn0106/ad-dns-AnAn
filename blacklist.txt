@@ -155563,3 +155563,11 @@
 ||logbak.hicloud.com^
 ||metrics.data.hicloud.com^
 ||metrics2.data.hicloud.com^
+||acd.op.hicloud.com^
+||events.op.hicloud.com^
+||hiboardng.hicloud.com^
+||sdkserver.op.hicloud.com^
+||data.hicloud.com^
+||datacollector-dra.dt.hicloud.com^
+||metrics-dra.dt.hicloud.com^
+||adx-dre.op.hicloud.com^

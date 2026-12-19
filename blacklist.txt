@@ -246,7 +246,6 @@
 ||6999h.cc^
 ||cdn.ghostery.com^
 ||www.tb6999.com^
-||*kpdz.com^
 ||lclf.lol^
 ||www.wlnmxti2356.vip^
 ||hgvui987y7.x3m7bw8bdk86.com^
@@ -3656,7 +3655,6 @@
 ||abroad-sdk-push.hiaiabc.com^
 ||absod.video.iqiyi.com^
 ||abtest-ch.snssdk.com^
-||abtest.*^
 ||abtest.msxf.com^
 ||abtest.openspeech.cn^
 ||abtest.volceapplog.com^
@@ -5894,7 +5892,6 @@
 ||eqobb.appfx8.com^
 ||er.dcloud.net.cn^
 ||erghh3717.cc^
-||ero-labs.*^
 ||err.taobao.com^
 ||errorlog.sobot.com^
 ||ertewz.juzhengtong.com^
@@ -7365,7 +7362,6 @@
 ||ipv6.kkmh.com^
 ||ipwho.is^
 ||iqc301.xyz^
-||iqq*.work^
 ||iqr442dyg2a.com^
 ||ireader.com^
 ||irhg.uiuin.cn^
@@ -8431,7 +8427,6 @@
 ||ma-adx.ctrip.com^
 ||maat.hongsong.club^
 ||mactivity.lenovo.com.cn^
-||madou*.tv^
 ||madou19.tv^
 ||madou7.tv^
 ||madouic7.com^
@@ -9465,7 +9460,6 @@
 ||picture.xx6658244.one^
 ||pigeon.alicdn.com^
 ||piggy.xyz^
-||pinduoduo.*^
 ||pinduoduo.cn^
 ||pinglun2.chinadegi.com^
 ||pinyin.voicecloud.cn^
@@ -11014,7 +11008,6 @@
 ||tnqoqnh.icu^
 ||to8l.cc^
 ||tobapplog.volceapplog.com^
-||tobidad.*^
 ||toblog.volceapplog.com^
 ||tocollect.egrowads.com^
 ||tocwezsj.cc^
@@ -12164,7 +12157,6 @@
 ||x70e.cl.app^
 ||x74m.720lu.com^
 ||x777988.com^
-||x7m1y3.*^
 ||x7qk.154.com^
 ||x888577.com^
 ||x8k5ug.jizhouco.com^
@@ -12992,8 +12984,6 @@
 ||*vod*wtzw.com^
 ||*yundunwaf*.com^
 ||amdcopen.m.taobao.com^
-||api*dutils.com^
-||api*qm*com^
 ||api-cmnt.wtzw.com^
 ||api-gw.wtzw.com^
 ||api-sc.wtzw.com^
@@ -120139,7 +120129,6 @@
 ||*ams*myqcloud*^
 ||*sdk*toutiao*^
 ||*pglstatp*toutiao*^
-||*log*snssdk*^
 ||*apmplus*volces*^
 ||*mssdk*^
 ||*applog.fqnovel.com^
@@ -120148,7 +120137,6 @@
 ||*anythinktech*^
 ||*metricslinks.com*^
 ||*statisticslinks*^
-||*shuzilm*^
 ||*yumao.puata*^
 ||09j1b18644a795r1g9.a1.agilecdn.cc^
 ||0a181c20.99623188.com^

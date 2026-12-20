@@ -271,7 +271,9 @@ KEEP_BLOCK_SUFFIXES = set("""ad.douyin.com ad.ecombdimg.com
 pangolin-sdk-toutiao.com pangolin-sdk-toutiao1.com
 pangolin-sdk-toutiao-b.com pglstatp-toutiao.com
 gromore.pangolin-sdk-toutiao.com log.zijieapi.com mssdk.volces.com
-mssdk-bu.bytedance.com apmplus.volces.com""".split())
+mssdk-bu.bytedance.com apmplus.volces.com
+minigame-normal-lf.zijieapi.com minigame-normal-hl.zijieapi.com
+minigame-normal-lq.zijieapi.com""".split())
 # 保险丝放行表 (daemon legacy.rs ECOM_ALLOW + COOLAPK_ALLOW 同表):
 # 与之冲突的云端黑条目模块侧会被救回, 属脏条目, 高危删。
 FUSE_ALLOW = set("""ecomuser.snssdk.com ecom-normal-m.ecombdapi.com

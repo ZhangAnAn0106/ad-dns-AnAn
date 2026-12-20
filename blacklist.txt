@@ -87,6 +87,10 @@
 ||*-reading-ad.qznovelvod.com^
 ||minigame3-normal-lf.zijieapi.com^
 ||minigame5-normal-lf.zijieapi.com^
+||minigame*-normal-lf.zijieapi.com^
+||minigame*-normal-hl.zijieapi.com^
+||minigame*-normal-lq.zijieapi.com^
+||*-reading-ad.fqnovelvod.com^
 ||lf3-mgsdk-sign.dailygn.com^
 ||lf26-mgsdk-sign.dailygn.com^
 ||*-mgsdk-sign.dailygn.com^

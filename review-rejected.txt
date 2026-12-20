@@ -40,7 +40,6 @@
 ||dun.163*
 ||uu.163*
 ||grocery-channel-api.meituan.com^
-||minigame*-normal-lf.zijieapi.com^
 ||*video.fqnovelvod.com^
 *bytedance*
 *gifshow.com*

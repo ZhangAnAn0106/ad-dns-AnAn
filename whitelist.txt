@@ -104,7 +104,6 @@
 @@||activity.kugou.com^
 @@||ad.e.kuaishou.com^
 @@||adapter.juhaolian.cn^
-@@||admg.oss-cn-shanghai.aliyuncs.com^
 @@||ads.privacy.qq.com^
 @@||adserviceretry.kugou.com^
 @@||adverts.1foo.com^
@@ -123,7 +122,6 @@
 @@||api.agefans.app^
 @@||api.bilibili.com^
 @@||api.biligame.net^
-@@||api.coolapk.com^
 @@||api.geetest.com^
 @@||api.huangye.miui.com^
 @@||api.kmovie.gifshow.com^
@@ -165,7 +163,6 @@
 @@||data.mistat.xiaomi.com^
 @@||devlog.ys7.com^
 @@||dida151.zhushou.xyhuabo.com^
-@@||dl.coolapk.com^
 @@||dl.delivery.mp.microsoft.com^
 @@||dl5.mt2.cn^
 @@||docker-cache2.fnnas.com^
@@ -229,10 +226,8 @@
 @@||kphm5nf3.m.chenzhongtech.com^
 @@||ks.push.yximgs.com^
 @@||kspay-activity.kuaishoupay.com^
-@@||launchwxacode.wxqcloud.qq.com.cn^
 @@||ldyssw418a.xyz^
 @@||lf-cdn-tos.bytescm.com^
-@@||lf-dy-sourcecdn-tos.bytegecko.com^
 @@||lf1-cdn-tos.bytegoofy.com^
 @@||lf3-short.ibytedapm.com^
 @@||live.hupu.com^
@@ -245,7 +240,6 @@
 @@||long.eqnsui.cn^
 @@||long.voqpox.cn^
 @@||m.lsds.cn^
-@@||m.qpic.cn^
 @@||m.zhipin.com^
 @@||m3m.1vkx.cn^
 @@||m8l8.fnxfpb.com^
@@ -265,9 +259,7 @@
 @@||mm.dm.hyd857w.xyz^
 @@||mm.novels.tsqewcmprjwv.com^
 @@||mm.novels.u7mh90.com^
-@@||mm.org.m3.mmcnames.com^
 @@||mm.org.mmcnames.com^
-@@||mmbiz.qpic.cn^
 @@||mmimage.1vkx.cn^
 @@||mmjs.1vkx.cn^
 @@||mmys.mmcnames.com^
@@ -321,19 +313,15 @@
 @@||s.ssl.qhres2.com^
 @@||s1.mi.com^
 @@||s1.ssl.qhimg.com^
-@@||s2.pstatp.com^
-@@||s3.pstatp.com^
 @@||s4.ssl.qhres2.com^
 @@||sa.tuisong.baidu.com^
 @@||samanlehua.com^
-@@||sdk.open.talk.gepush.com^
 @@||sdk.s.360.cn^
 @@||se2.360simg.com^
 @@||sentry.kuaishou.com^
 @@||sf0.market.xiaomi.com^
 @@||sf3-cdn-tos.toutiaostatic.com^
 @@||sharechain.qq.com^
-@@||shminorshort.weixin.qq.com^
 @@||slapp-tk.oray.com^
 @@||smartop-sdkapi.jiguang.cn^
 @@||srtb.msn.com^
@@ -342,8 +330,6 @@
 @@||static.geetest.com^
 @@||static.hdslb.com^
 @@||static.hupu.com^
-@@||support.weixin.qq.com^
-@@||szmmsns.qpic.cn^
 @@||task.galaxy.p2cdn.com^
 @@||thirdwx.qlogo.cn^
 @@||tnc3-alisc1.zijieapi.com^
@@ -368,7 +354,6 @@
 @@||v.hupu.com^
 @@||v1-vod.kwaicdn.com^
 @@||v2-cty02.kwaicdn.com^
-@@||v26-ipv6.toutiaovod.com^
 @@||vectorsdk.map.qq.com^
 @@||vfiles.gtimg.cn^
 @@||video.hupu.com^
@@ -423,9 +408,7 @@
 @@||developer.huawei.com^
 @@||device.95516.com^
 @@||f17.market.xiaomi.com^
-@@||guid.tpns.tencent.com^
 @@||imgsrc.baidu.com^
-@@||lf-normal-gr-sourcecdn.bytegecko.com^
 @@||m.baidu.com^
 @@||m.jdjygold.com^
 @@||open.95516.com^
@@ -471,9 +454,6 @@
 @@||fonts.gstatic.com^
 @@||mtalk.google.com^
 @@||play.googleapis.com^
-@@||steamcloud-us-east1.storage.googleapis.com^
-@@||steamcloud-us-west1.storage.googleapis.com^
-@@||steamcloud-us.storage.googleapis.com^
 @@||storage.googleapis.com^
 @@||translate.googleapis.com^
 @@||update.googleapis.com^
@@ -609,12 +589,6 @@
 @@||gurd.snssdk.com^
 @@||security.snssdk.com^
 @@||tsearch.snssdk.com^
-@@||tos.pstatp.com^
-@@||s3a.pstatp.com^
-@@||pb3.pstatp.com^
-@@||v5-gz-a.douyinvod.com^
-@@||sf3-cdn-tos.douyinstatic.com^
-@@||sf6-cdn-tos.douyinstatic.com^
 @@||log.amemv.com^
 @@||mon11-misc.amemv.com^
 @@||p3-novel.byteimg.com^
@@ -641,3 +615,4 @@
 @@||conn1.oppomobile.com^
 @@||connectivitycheck.coloros.com^
 @@||static-res.qq.com^
+@@||isaas*-normal*.ecombdapi.com^

@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 # daily_merge_review.py — GitHub Actions 每日: 拉上游合并 + 自动审查。
 # 口径与本地 merge-ad-dns-upstreams.sh / review-cloud-rules.py 一致:
-#   上游 Kuner 黑/白 + 海哥 hg1/hg2 + anti-AD + banad dnslist + oisd small + 秋风广告规则
+#   上游 Kuner 白 + 海哥 hg1/hg2 + anti-AD + banad dnslist + oisd small + 秋风广告规则
+#   Kuner 黑名单已移除 (2026-12-22): 独有仅42条且17条中危、多为子串通配,
+#   以免误杀为准不值得保留; 其独有条目已入 review-rejected 防加回。
 #   白名单优先; review-rejected.txt 驳回清单永久剔除; 关键主域裸整域不加;
 #   明确误杀形态 (业务/图片CDN/验证码/公共CDN/短子串通配) 新增不入黑名单;
 #   拿不准的存量可疑条目写入 REVIEW-REPORT.md 待人工看, 不自动删。
@@ -10,19 +12,20 @@
 #   (强/弱广告词、业务词、数字比、熵、随机串、标签形态) 再叠业务
 #   后缀/共享 CDN/保险丝放行冲突/通配形态/上游印证算误杀风险分
 #   0-100。高危 >=70: 新增自动拦下不进黑名单, 存量自动删除, 并
-#   写入 review-rejected.txt 永久剔除 + 报告列明; 中危 40-69 只
-#   报告待人工看不自动删 (不批量删, 防拦截率塌)。护栏不变。
+#   写入 review-rejected.txt 永久剔除 + 报告列明。2026-12-22 起以免
+#   误杀为准: 新增中危 >=40 也不入黑名单 (存量精确域名不批量删,
+#   只删 fp_first_reject 命中的明确误杀面)。护栏不变。
 # 护栏: 上游失败>2 / 新增异常 / 条数大幅变化 -> 退出非0, workflow 不提交。
 # 输出规范化 (2026-12-15): 只输出模块 parse-rules 真正生效的规则, 一行一条,
 # 无注释/空行/重复/无效/护栏丢弃行, 文件行数 = 生效条数 (纯域名+通配)。
-# 父域覆盖子域保留: IP 层按子域解析 IP, 删了伤 IP 拦截 (2026-12-13 已定)。
+# 父域覆盖子域冗余瘦身 (2026-12-21): IP 拦截层已取消 (r16), 父域已拦/已放行时
+# 子域重复条目删除不降拦截; $important 条目保留。存量一次删 9452 条。
 import hashlib, math, re, sys, urllib.request
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = [
-    ("block", "kuner-black", "https://raw.githubusercontent.com/Kuner-mw/DNS-Kuner/main/FilterRules/blacklist.txt", "Kuner 黑名单"),
     ("allow", "kuner-allow", "https://raw.githubusercontent.com/Kuner-mw/DNS-Kuner/main/FilterRules/allowlist.txt", "Kuner 白名单"),
     ("block", "hg1", "https://raw.githubusercontent.com/2771936993/HG/main/hg1.txt", "海哥 hg1"),
     ("allow", "hg2", "https://raw.githubusercontent.com/2771936993/HG/main/hg2.txt", "海哥 hg2"),
@@ -38,7 +41,9 @@ wechat.com alipay.com taobao.com tmall.com jd.com pinduoduo.com yangkeduo.com
 bilibili.com bilivideo.com weibo.com weibo.cn baidu.com meituan.com dianping.com
 xiaohongshu.com zhihu.com apple.com google.com microsoft.com aliyun.com 163.com
 sina.com.cn voicecloud.cn""".split())
-EXCLUDE_WILD = {"*toutiao*", "*gifshow.com*", "*open*kuaishou*", "*kwai*", "*kuaishou*"}
+EXCLUDE_WILD = {"*toutiao*", "*gifshow.com*", "*gifshow*", "*open*kuaishou*", "*kwai*",
+                "*kuaishou*", "*bytedance*", "*zijieapi*", "*snssdk*", "*douyin*",
+                "*byteimg*", "*amemv*", "*pstatp*", "*fqnovel*", "*ecombdapi*"}  # 裸子串通配连坐业务域, 永不入黑名单
 # 明确误杀形态: 新增命中直接不入黑名单 (与 2026-12-15 预审驳回口径一致)
 CLEAR_FP = re.compile(
     r"(^|[.-])(api|passport|login|auth|account|pay|payment|checkout|order|cart|trade|"
@@ -226,7 +231,9 @@ def module_rule(line, kind):
     return (("!" if important else "") + d, f"{prefix}||{d}{suffix}")
 
 def normalize_lines(lines, kind):
-    """去注释/空行/重复/模块无效行; 保留首次出现顺序与父域覆盖子域。"""
+    """去注释/空行/重复/模块无效行; 保留首次出现顺序。
+    父域覆盖子域冗余瘦身: 纯域名条目被同表父域覆盖且非 $important 时删除
+    (父域已拦/已放行, 子域重复; IP 层已取消, 不再需要子域解析)。"""
     out, seen = [], set()
     stats = {"comment_blank": 0, "dup": 0, "invalid": 0}
     for line in lines:
@@ -242,7 +249,16 @@ def normalize_lines(lines, kind):
             continue
         seen.add(r[0])
         out.append(r[1])
-    return out, stats
+    plain = {k.lstrip("!") for k in seen if "*" not in k}
+    slimmed = []
+    for line in out:
+        core = rule_core(line) or ""
+        if ("*" not in core and "$important" not in line
+                and any(par in plain for par in parents(core.lower()))):
+            stats["dup"] += 1
+            continue
+        slimmed.append(line)
+    return slimmed, stats
 
 
 # --- 智能 AI 打分审核 (口径同模块 engine/learnai.rs 先验权重) ---
@@ -308,7 +324,7 @@ douyinstatic.com douyinvod.com douyinpic.com toutiaoapi.com
 bytedanceapi.com volces.com ndcpp.com ndcimgs.com iesdouyin.com
 toutiaoimg.com toutiaovod.com""".split())
 AI_HIGH = 70   # 高危: 自动拦下/删除
-AI_MID = 40    # 中危: 只报告
+AI_MID = 40    # 中危: 新增不入 (免误杀); 存量精确域名只报告
 
 def _suffix_hit(dom, table):
     return any(dom == suf or dom.endswith("." + suf) for suf in table)
@@ -423,6 +439,89 @@ def ai_risk(core, source_count=1):
         risk = max(risk, 75)
     return max(0, min(100, risk)), reasons, ai
 
+
+# --- 以免误杀为准 (2026-12-22): 明确误杀面存量删、新增不入 ---
+# 1) gov/edu/mil 精确子域多为学校/政府业务与营销页, 不是广告基础设施;
+# 2) 顶级域通配与风险>=40 的通配连坐面大;
+# 3) 大厂第一方后缀内无广告/日志/统计/SDK 标记的业务/内容/资源主机
+#    (api/chat/mall/pay/auth/图片/视频/游戏/静态资源等) 不进广告黑名单。
+# 明确保拦: ad/ads/dsp/ssp/log/applog/mssdk/pangolin/apmplus/abtest/
+# analytics/tracker/beacon/monitor/metrics/collect/report/stat/sdk/
+# httpdns/dns/checkin/minigame/ad-sign($important) 等标记主机。
+# push/frontier 长连接与通知通道按免误杀删除, 不保拦。
+FIRST_PARTY_SUFFIXES = set("""qq.com baidu.com alipay.com taobao.com tmall.com
+jd.com bilibili.com bilivideo.com kuaishou.com gifshow.com yximgs.com
+apple.com google.com googleapis.com gstatic.com microsoft.com aliyun.com
+alicdn.com 163.com 126.net weibo.com weibo.cn zhihu.com meituan.com
+dianping.com pinduoduo.com yangkeduo.com xiaohongshu.com douyin.com
+snssdk.com toutiao.com byteimg.com bytedance.com zijieapi.com amemv.com
+iqiyi.com youku.com kugou.com ctrip.com bitauto.com doubanio.com
+sina.com.cn ecombdapi.com ecombdimg.com jinritemai.com douyinvod.com
+douyinpic.com pstatp.com toutiaoapi.com volces.com ndcpp.com
+ndcimgs.com""".split())
+FIRST_PARTY_KEEP = re.compile(
+    r"(^|[.\-_])(ad|ads|adx|adv|adbox|adimg|adlog|adshare|adtrack|adsfile|"
+    r"adservice|adserver|advertising|adash|adp|adpm|adnet|adping|adsclick|"
+    r"adsense|adsgroup|adshm|adsolution|adsqq|adsrich|adss|adstest|adsview|"
+    r"adver|adfilter|admaterial|adcreative|adchannel|adconfig|adapi|"
+    r"adgateway|adplatform|adunion|admarket|adpromo|adsdk|adstat|adclick|"
+    r"adview|adim|banner|dsp|ssp|rtb|union|promote|promotion|tuijian|tui|"
+    r"sax|saxn|dmp|tracker|tracking|track|trace|analytics|analytic|stat|"
+    r"stats|statistic|statistics|log|logs|loggw|clientlog|mobilelog|"
+    r"searchlog|exceptionlog|applog|rtlog|extlog|xlog|toblog|wlog|ulog|"
+    r"report|collect|collector|beacon|monitor|metrics|metric|crash|"
+    r"telemetry|apm|masdk|bksdk|nbsdk|aegis|bugly|tajs|mta|gdt|"
+    r"pangolin|mssdk|apmplus|abtest|abtestvm|sdfp|fingerprint|attribution|"
+    r"click|conversion|splash|marketing|promo|sponsor|pixel|minigame|"
+    r"httpdns|doh|checkin|catdot|umeng|tanx|alimama|simba|simaba|uland|"
+    r"taoquan|tunion|sugar|gaoneng|mercury|growth|recommend|recmd|"
+    r"fission|huodong|campaign|material|creative|mon|timon|"
+    r"tdid|fourier|appchannel|pmir|compliance|disp|dp3|qbuc|"
+    r"searchrecommend|settings|vortex|aria|data|iad|iads|searchads|"
+    r"mobileads|pagead|fundingchoices|imasdk|ogads|firebaselogging|"
+    r"crashlytics|clouderrorreporting|federatedcompute|footprints|"
+    r"optimizationguide|infinitedata|gmscompliance|content-autofill)"
+    r"([.\-_/]|$)|ads[0-9]|[-_]ad([.\-_]|$)|ad[-_]|applog|rtlog|extlog|"
+    r"xlog|toblog|mssdk|pangolin|adash|analytics|tracker|beacon|monitor|"
+    r"metrics|collect|report|statistic|adservice|adserver|advertising|"
+    r"minigame|httpdns|checkin|catdot|umeng|tanx|alimama|simba|uland|"
+    r"taoquan|tunion|sugar|gaoneng|clientlog|mobilelog|searchlog|"
+    r"exceptionlog|loggw|mvads|searchads|mobileads|pagead|imasdk|ogads|"
+    r"firebaselogging|crashlytics|"
+    r"(^|[.-])ad(?!min|aptive)[0-9a-z-]*([.-]|$)|[-_]ad([.-_0-9]|$)|"
+    r"afd|afp|agstat|alitui|amdc|analy|appcloud|asearch|audid|banner|"
+    r"bglog|bingads|bkcommdata|btrace|campaign|carstat|catfront|commdata|"
+    r"count|dcads|dmplog|dspsdk|event|fcmatch|fundingchoices|fusion|gad|"
+    r"gdfp|gma|growth|gstat|guanggao|iad|ifacelog|impdsp|interest|"
+    r"ipservice|jpush|jqmt|jsqmt|kgmobilestat|lstat|marketing|masdk|"
+    r"mbdlog|mdevstat|mdh-|media-watchmen|missile|mqqad|msads|mtrace|"
+    r"netapm|newlog|omgid|omgmta|partnerad|pfp|ping|pmmtk|popme|advp|"
+    r"pvstat|rlog|rqd|sax|dspsdk|sdkconfig|sdkinit|sdksp|sentry|sjarvis|slog|sngapm|sngmta|snowflake|"
+    r"splash|spynet|statis|tcss|tdrec|tmead|tmfsdk|toggle|ugcdn|"
+    r"ugcup|ulog|uploadlog|uplog|uve|watson|wbclick|webstat|wmlog|"
+    r"wxsnsad|xmaterial|ykrec|ztd|zymo|\.atm\.|iyes|p4p|dns|playlog|crash|tdid|cpm|"
+    r"(^|[.-])act(ives)?([.-]|$)|(^|[.-])mon[0-9]*([.-]|$)|monsetting|"
+    r"(^|[.-])log[0-9]*([.-]|$)|logtj|logwebs|loggw|clientlog|mobilelog|"
+    r"searchlog|exceptionlog|applog|rtlog|extlog|xlog|toblog|wlog")
+FIRST_PARTY_KEEP_EXACT = {"e.qq.com", "cm.bilibili.com", "e.kuaishou.com",
+                          "as.xiaohongshu.com", "at1.doubanio.com",
+                          "at2.doubanio.com", "at*.doubanio.com"}
+
+def fp_first_reject(core):
+    """明确误杀面判定: 返回原因或 None。$important 由调用方豁免。"""
+    plain = core.lower().replace("*", "").strip(".")
+    if re.search(r"\.(gov|edu|mil)(\.[a-z]{2})?$", plain):
+        return "gov/edu/mil业务域"
+    if core.endswith(".*"):
+        return "顶级域通配"
+    if "*" in core and ai_risk(core)[0] >= AI_MID:
+        return "通配误杀风险>=40"
+    if (_suffix_hit(plain, FIRST_PARTY_SUFFIXES)
+            and plain not in FIRST_PARTY_KEEP_EXACT
+            and not FIRST_PARTY_KEEP.search(plain)):
+        return "第一方业务/内容主机无广告日志标记"
+    return None
+
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "ad-dns-daily-review/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
@@ -478,6 +577,10 @@ def main():
             elif dom in my_allow:
                 drop = "黑白冲突(白名单优先)"
         if not drop and core and "$important" not in r:
+            fp_reason = fp_first_reject(core)
+            if fp_reason:
+                drop = f"免误杀清理({fp_reason})"
+        if not drop and core and "$important" not in r:
             risk, why, ai = ai_risk(core)
             if risk >= AI_HIGH:
                 drop = f"AI高危{risk}分"
@@ -523,16 +626,20 @@ def main():
                 if any(p in my_block for p in parents(d)):
                     fp += 1  # 后缀覆盖去重: 父域已拦, 子域不用重复加
                 elif (d in exclude_domains or d in allow_plain or d in allow_parents
-                        or any(p in allow_plain for p in parents(d))):
-                    fp += 1
+                        or any(p in allow_plain for p in parents(d))
+                        or any(_glob_match(w, d) for w in my_allow_w)):
+                    fp += 1  # 白名单优先 (含通配放行), 命中即死规则不入
                 elif CLEAR_FP.search(d) and not ADLOG.search(d):
                     fp += 1  # 明确误杀形态, 不入黑名单
+                elif fp_first_reject(d):
+                    fp += 1  # 免误杀清理面, 不入黑名单
                 else:
                     risk, why, ai = ai_risk(d, src_count.get(d, 1))
-                    if risk >= AI_HIGH:
-                        fp += 1  # AI 高危, 自动拦下不进黑名单
-                        ai_blocked.append((f"||{d}^", risk, ai,
-                                           "、".join(why), label))
+                    if risk >= AI_MID:
+                        fp += 1  # 以免误杀为准: 中危新增也不入
+                        if risk >= AI_HIGH:
+                            ai_blocked.append((f"||{d}^", risk, ai,
+                                               "、".join(why), label))
                     else:
                         kept.append(d)
             new_plain = kept
@@ -540,14 +647,16 @@ def main():
             for w in new_wild:
                 inner = w.strip("*")
                 if (w in exclude_wild or len(inner) <= 8
-                        or not _valid_wild_module(w) or _wild_equiv_protected(w)):
+                        or not _valid_wild_module(w) or _wild_equiv_protected(w)
+                        or fp_first_reject(w)):
                     fp += 1
                 else:
                     risk, why, ai = ai_risk(w, src_count.get(w, 1))
-                    if risk >= AI_HIGH:
-                        fp += 1  # AI 高危, 自动拦下不进黑名单
-                        ai_blocked.append((f"||{w}^", risk, ai,
-                                           "、".join(why), label))
+                    if risk >= AI_MID:
+                        fp += 1  # 以免误杀为准: 中危通配新增也不入
+                        if risk >= AI_HIGH:
+                            ai_blocked.append((f"||{w}^", risk, ai,
+                                               "、".join(why), label))
                     else:
                         kept_w.append(w)
             new_wild = kept_w
@@ -671,6 +780,22 @@ def main():
             for r, risk, ai, why, src in sorted(ai_blocked, key=lambda x: -x[1])] or ["- 无"]
     rep += ["", "## 待人工看（按风险分）", ""]
     rep += [f"- [{s}] `{r}` — {why}" for s, r, why in pending[:300]] or ["- 无"]
+    # 上游逐源归因 (存量): 每源覆盖现黑名单多少、独有贡献多少; 无源=自家/历史存量
+    final_cores = set()
+    for line in black_lines:
+        c = rule_core(line)
+        if c:
+            final_cores.add(c.lower())
+    rep += ["", "## 上游逐源归因（存量黑名单）", "",
+            "| 上游 | 上游条数 | 覆盖现黑名单 | 独有(仅此源) |", "|---|---|---|---|"]
+    block_sets = [(label, up_plain | up_wild)
+                  for kind, label, (up_plain, up_wild) in fetched if kind == "block"]
+    for label, up in block_sets:
+        covered = up & final_cores
+        sole = sum(1 for d in covered if src_count.get(d, 0) == 1)
+        rep.append(f"| {label} | {len(up)} | {len(covered)} | {sole} |")
+    no_src = sum(1 for d in final_cores if src_count.get(d, 0) == 0)
+    rep.append(f"| 自家/历史存量(无上游) | - | {no_src} | {no_src} |")
     (ROOT / "REVIEW-REPORT.md").write_text("\n".join(rep) + "\n")
     print(f"TOTAL new_block={total_new_b} new_allow={total_new_w} fp={total_fp} "
           f"removed={len(removed)} pending={len(pending)} ai_blocked={len(ai_blocked)} "
